@@ -1,0 +1,2 @@
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 108.1, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed

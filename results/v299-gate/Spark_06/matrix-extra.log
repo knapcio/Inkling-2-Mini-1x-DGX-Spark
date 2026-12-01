@@ -1,0 +1,145 @@
+{"label": "n30000-r0-cold", "n": 30000, "ttft_s": 5.465597751997848, "cached": 0, "new": 30000}
+{"label": "n30000-r0-replay", "n": 30000, "ttft_s": 0.16652095799872768, "cached": 29952, "new": 48}
+{"label": "n32767-r0-cold", "n": 32767, "ttft_s": 5.987251908998587, "cached": 0, "new": 32767}
+{"label": "n32767-r0-replay", "n": 32767, "ttft_s": 0.19851701500010677, "cached": 32640, "new": 127}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.977736712000478, "cached": 0, "new": 32768}
+{"label": "n32768-r0-replay", "n": 32768, "ttft_s": 0.19379813699924853, "cached": 32640, "new": 128}
+{"label": "n32769-r0-cold", "n": 32769, "ttft_s": 6.080593460999808, "cached": 0, "new": 32769}
+{"label": "n32769-r0-replay", "n": 32769, "ttft_s": 0.10115283899722272, "cached": 32768, "new": 1}
+{"label": "n262143-r0-cold", "n": 262143, "ttft_s": 93.1824377050034, "cached": 0, "new": 262143}
+{"label": "n262143-r0-replay", "n": 262143, "ttft_s": 0.44769674000053783, "cached": 262016, "new": 127}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.07228931499776, "cached": 0, "new": 262144}
+{"label": "n262144-r0-replay", "n": 262144, "ttft_s": 0.44721468599891523, "cached": 262016, "new": 128}
+{"label": "n262145-r0-cold", "n": 262145, "ttft_s": 93.34241757400014, "cached": 0, "new": 262145}
+{"label": "n262145-r0-replay", "n": 262145, "ttft_s": 0.3366824029981217, "cached": 262144, "new": 1}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.969831293998141, "cached": 0, "new": 32768}
+{"label": "n32768-r0-append128", "n": 32896, "ttft_s": 0.21847190500193392, "cached": 32640, "new": 256}
+{"label": "n32768-r0-append256", "n": 33024, "ttft_s": 0.1926653679984156, "cached": 32768, "new": 256}
+{"label": "n32768-r0-append384", "n": 33152, "ttft_s": 0.20360687400170718, "cached": 32896, "new": 256}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.1180365020009, "cached": 0, "new": 262144}
+{"label": "n262144-r0-append128", "n": 262272, "ttft_s": 0.5238649279999663, "cached": 262016, "new": 256}
+{"label": "n262144-r0-append256", "n": 262400, "ttft_s": 0.4612837700005912, "cached": 262144, "new": 256}
+{"label": "n262144-r0-append384", "n": 262528, "ttft_s": 0.46702061200267053, "cached": 262272, "new": 256}
+stopped inkling-2-mini
+ARM_DONE rc3 2026-12-01T14:07:00+01:00
+{"label": "n30000-r0-cold", "n": 30000, "ttft_s": 5.4778924390011525, "cached": 0, "new": 30000}
+{"label": "n30000-r0-replay", "n": 30000, "ttft_s": 0.16654975700294017, "cached": 29952, "new": 48}
+{"label": "n32767-r0-cold", "n": 32767, "ttft_s": 5.993897379998089, "cached": 0, "new": 32767}
+{"label": "n32767-r0-replay", "n": 32767, "ttft_s": 0.1953153670001484, "cached": 32640, "new": 127}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.996092249999492, "cached": 0, "new": 32768}
+{"label": "n32768-r0-replay", "n": 32768, "ttft_s": 1.669052452998585, "cached": 24576, "new": 8192}
+{"label": "n32769-r0-cold", "n": 32769, "ttft_s": 6.098291681999399, "cached": 0, "new": 32769}
+{"label": "n32769-r0-replay", "n": 32769, "ttft_s": 0.10589276099926792, "cached": 32768, "new": 1}
+{"label": "n262143-r0-cold", "n": 262143, "ttft_s": 93.227945704999, "cached": 0, "new": 262143}
+{"label": "n262143-r0-replay", "n": 262143, "ttft_s": 0.43403684700024314, "cached": 262016, "new": 127}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.2080061029992, "cached": 0, "new": 262144}
+{"label": "n262144-r0-replay", "n": 262144, "ttft_s": 4.569622678001906, "cached": 253952, "new": 8192}
+{"label": "n262145-r0-cold", "n": 262145, "ttft_s": 93.57833126599871, "cached": 0, "new": 262145}
+{"label": "n262145-r0-replay", "n": 262145, "ttft_s": 0.3319968969990441, "cached": 262144, "new": 1}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.980529042997659, "cached": 0, "new": 32768}
+{"label": "n32768-r0-append128", "n": 32896, "ttft_s": 0.18857863200173597, "cached": 32768, "new": 128}
+{"label": "n32768-r0-append256", "n": 33024, "ttft_s": 0.18307087900029728, "cached": 32896, "new": 128}
+{"label": "n32768-r0-append384", "n": 33152, "ttft_s": 0.17090396600178792, "cached": 33024, "new": 128}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.20056911400025, "cached": 0, "new": 262144}
+{"label": "n262144-r0-append128", "n": 262272, "ttft_s": 0.49796389900075155, "cached": 262144, "new": 128}
+{"label": "n262144-r0-append256", "n": 262400, "ttft_s": 0.43534104300124454, "cached": 262272, "new": 128}
+{"label": "n262144-r0-append384", "n": 262528, "ttft_s": 0.43749705200025346, "cached": 262400, "new": 128}
+stopped inkling-2-mini
+ARM_DONE base3 2026-12-01T14:19:46+01:00
+{"label": "n30000-r0-cold", "n": 30000, "ttft_s": 5.4649001760008105, "cached": 0, "new": 30000}
+{"label": "n30000-r0-replay", "n": 30000, "ttft_s": 0.16762286099765333, "cached": 29952, "new": 48}
+{"label": "n32767-r0-cold", "n": 32767, "ttft_s": 5.967727602001105, "cached": 0, "new": 32767}
+{"label": "n32767-r0-replay", "n": 32767, "ttft_s": 0.1848704380026902, "cached": 32640, "new": 127}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.961129561001144, "cached": 0, "new": 32768}
+{"label": "n32768-r0-replay", "n": 32768, "ttft_s": 0.1909752630017465, "cached": 32640, "new": 128}
+{"label": "n32769-r0-cold", "n": 32769, "ttft_s": 6.091880497002421, "cached": 0, "new": 32769}
+{"label": "n32769-r0-replay", "n": 32769, "ttft_s": 0.10438026599877048, "cached": 32768, "new": 1}
+{"label": "n262143-r0-cold", "n": 262143, "ttft_s": 93.16011102500124, "cached": 0, "new": 262143}
+{"label": "n262143-r0-replay", "n": 262143, "ttft_s": 0.4418238020007266, "cached": 262016, "new": 127}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.20334315500077, "cached": 0, "new": 262144}
+{"label": "n262144-r0-replay", "n": 262144, "ttft_s": 0.4476000299982843, "cached": 262016, "new": 128}
+{"label": "n262145-r0-cold", "n": 262145, "ttft_s": 93.48150501999771, "cached": 0, "new": 262145}
+{"label": "n262145-r0-replay", "n": 262145, "ttft_s": 0.33310316700226394, "cached": 262144, "new": 1}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.973644607001916, "cached": 0, "new": 32768}
+{"label": "n32768-r0-append128", "n": 32896, "ttft_s": 0.22219910000058007, "cached": 32640, "new": 256}
+{"label": "n32768-r0-append256", "n": 33024, "ttft_s": 0.19458893300179625, "cached": 32768, "new": 256}
+{"label": "n32768-r0-append384", "n": 33152, "ttft_s": 0.19687204799993197, "cached": 32896, "new": 256}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.31404960299915, "cached": 0, "new": 262144}
+{"label": "n262144-r0-append128", "n": 262272, "ttft_s": 0.5082917350009666, "cached": 262016, "new": 256}
+{"label": "n262144-r0-append256", "n": 262400, "ttft_s": 0.4744253800017759, "cached": 262144, "new": 256}
+{"label": "n262144-r0-append384", "n": 262528, "ttft_s": 0.4752445889971568, "cached": 262272, "new": 256}
+stopped inkling-2-mini
+ARM_DONE rc4 2026-12-01T14:32:35+01:00
+{"label": "n30000-r0-cold", "n": 30000, "ttft_s": 5.450364883003203, "cached": 0, "new": 30000}
+{"label": "n30000-r0-replay", "n": 30000, "ttft_s": 0.1675053359977028, "cached": 29952, "new": 48}
+{"label": "n32767-r0-cold", "n": 32767, "ttft_s": 5.980960349999805, "cached": 0, "new": 32767}
+{"label": "n32767-r0-replay", "n": 32767, "ttft_s": 0.19560239800193813, "cached": 32640, "new": 127}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.973796731002949, "cached": 0, "new": 32768}
+{"label": "n32768-r0-replay", "n": 32768, "ttft_s": 1.6682103130005999, "cached": 24576, "new": 8192}
+{"label": "n32769-r0-cold", "n": 32769, "ttft_s": 6.089332608000404, "cached": 0, "new": 32769}
+{"label": "n32769-r0-replay", "n": 32769, "ttft_s": 0.10357604800083209, "cached": 32768, "new": 1}
+{"label": "n262143-r0-cold", "n": 262143, "ttft_s": 93.19226331199752, "cached": 0, "new": 262143}
+{"label": "n262143-r0-replay", "n": 262143, "ttft_s": 0.4367658770024718, "cached": 262016, "new": 127}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.08681927299767, "cached": 0, "new": 262144}
+{"label": "n262144-r0-replay", "n": 262144, "ttft_s": 4.569597737998265, "cached": 253952, "new": 8192}
+{"label": "n262145-r0-cold", "n": 262145, "ttft_s": 93.39020981700014, "cached": 0, "new": 262145}
+{"label": "n262145-r0-replay", "n": 262145, "ttft_s": 0.335535792997689, "cached": 262144, "new": 1}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.969055904002744, "cached": 0, "new": 32768}
+{"label": "n32768-r0-append128", "n": 32896, "ttft_s": 0.18341586500173435, "cached": 32768, "new": 128}
+{"label": "n32768-r0-append256", "n": 33024, "ttft_s": 0.18427177799821948, "cached": 32896, "new": 128}
+{"label": "n32768-r0-append384", "n": 33152, "ttft_s": 0.17048557000089204, "cached": 33024, "new": 128}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.17547437800022, "cached": 0, "new": 262144}
+{"label": "n262144-r0-append128", "n": 262272, "ttft_s": 0.4563280280017352, "cached": 262144, "new": 128}
+{"label": "n262144-r0-append256", "n": 262400, "ttft_s": 0.4760692279996874, "cached": 262272, "new": 128}
+{"label": "n262144-r0-append384", "n": 262528, "ttft_s": 0.44502207200275734, "cached": 262400, "new": 128}
+stopped inkling-2-mini
+ARM_DONE base4 2026-12-01T14:45:24+01:00
+{"label": "n30000-r0-cold", "n": 30000, "ttft_s": 5.447665917999984, "cached": 0, "new": 30000}
+{"label": "n30000-r0-replay", "n": 30000, "ttft_s": 0.16300672099896474, "cached": 29952, "new": 48}
+{"label": "n32767-r0-cold", "n": 32767, "ttft_s": 5.966556897001283, "cached": 0, "new": 32767}
+{"label": "n32767-r0-replay", "n": 32767, "ttft_s": 0.19840520700017805, "cached": 32640, "new": 127}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.9739026870011, "cached": 0, "new": 32768}
+{"label": "n32768-r0-replay", "n": 32768, "ttft_s": 0.19236381299924687, "cached": 32640, "new": 128}
+{"label": "n32769-r0-cold", "n": 32769, "ttft_s": 6.098640037998848, "cached": 0, "new": 32769}
+{"label": "n32769-r0-replay", "n": 32769, "ttft_s": 0.10491425399959553, "cached": 32768, "new": 1}
+{"label": "n262143-r0-cold", "n": 262143, "ttft_s": 93.10131585099953, "cached": 0, "new": 262143}
+{"label": "n262143-r0-replay", "n": 262143, "ttft_s": 0.441191344998515, "cached": 262016, "new": 127}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.20105765599874, "cached": 0, "new": 262144}
+{"label": "n262144-r0-replay", "n": 262144, "ttft_s": 0.4434975010008202, "cached": 262016, "new": 128}
+{"label": "n262145-r0-cold", "n": 262145, "ttft_s": 93.4197025249996, "cached": 0, "new": 262145}
+{"label": "n262145-r0-replay", "n": 262145, "ttft_s": 0.3292222160016536, "cached": 262144, "new": 1}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.97093794200191, "cached": 0, "new": 32768}
+{"label": "n32768-r0-append128", "n": 32896, "ttft_s": 0.2182183860022633, "cached": 32640, "new": 256}
+{"label": "n32768-r0-append256", "n": 33024, "ttft_s": 0.19588629699865123, "cached": 32768, "new": 256}
+{"label": "n32768-r0-append384", "n": 33152, "ttft_s": 0.2087575180012209, "cached": 32896, "new": 256}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.1474666039976, "cached": 0, "new": 262144}
+{"label": "n262144-r0-append128", "n": 262272, "ttft_s": 0.5132924120007374, "cached": 262016, "new": 256}
+{"label": "n262144-r0-append256", "n": 262400, "ttft_s": 0.46257494100063923, "cached": 262144, "new": 256}
+{"label": "n262144-r0-append384", "n": 262528, "ttft_s": 0.46169206600097823, "cached": 262272, "new": 256}
+stopped inkling-2-mini
+ARM_DONE rc5 2026-12-01T14:58:05+01:00
+{"label": "n30000-r0-cold", "n": 30000, "ttft_s": 5.462519672000781, "cached": 0, "new": 30000}
+{"label": "n30000-r0-replay", "n": 30000, "ttft_s": 0.16928723499950138, "cached": 29952, "new": 48}
+{"label": "n32767-r0-cold", "n": 32767, "ttft_s": 5.989359086001059, "cached": 0, "new": 32767}
+{"label": "n32767-r0-replay", "n": 32767, "ttft_s": 0.19897468799899798, "cached": 32640, "new": 127}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.9918680529990525, "cached": 0, "new": 32768}
+{"label": "n32768-r0-replay", "n": 32768, "ttft_s": 1.6678777349989105, "cached": 24576, "new": 8192}
+{"label": "n32769-r0-cold", "n": 32769, "ttft_s": 6.100586841999757, "cached": 0, "new": 32769}
+{"label": "n32769-r0-replay", "n": 32769, "ttft_s": 0.10323540900208172, "cached": 32768, "new": 1}
+{"label": "n262143-r0-cold", "n": 262143, "ttft_s": 93.18784307500027, "cached": 0, "new": 262143}
+{"label": "n262143-r0-replay", "n": 262143, "ttft_s": 0.43191843000022345, "cached": 262016, "new": 127}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.66116280500137, "cached": 0, "new": 262144}
+{"label": "n262144-r0-replay", "n": 262144, "ttft_s": 4.738406062002468, "cached": 253952, "new": 8192}
+{"label": "n262145-r0-cold", "n": 262145, "ttft_s": 94.21929126099712, "cached": 0, "new": 262145}
+{"label": "n262145-r0-replay", "n": 262145, "ttft_s": 0.331634419002512, "cached": 262144, "new": 1}
+{"label": "n32768-r0-cold", "n": 32768, "ttft_s": 5.97725729600279, "cached": 0, "new": 32768}
+{"label": "n32768-r0-append128", "n": 32896, "ttft_s": 0.18524373000036576, "cached": 32768, "new": 128}
+{"label": "n32768-r0-append256", "n": 33024, "ttft_s": 0.18152629199903458, "cached": 32896, "new": 128}
+{"label": "n32768-r0-append384", "n": 33152, "ttft_s": 0.16891292699801852, "cached": 33024, "new": 128}
+{"label": "n262144-r0-cold", "n": 262144, "ttft_s": 93.20324717900075, "cached": 0, "new": 262144}
+{"label": "n262144-r0-append128", "n": 262272, "ttft_s": 0.4832792699999118, "cached": 262144, "new": 128}
+{"label": "n262144-r0-append256", "n": 262400, "ttft_s": 0.43722957599675283, "cached": 262272, "new": 128}
+{"label": "n262144-r0-append384", "n": 262528, "ttft_s": 0.4402300750007271, "cached": 262400, "new": 128}
+stopped inkling-2-mini
+ARM_DONE base5 2026-12-01T15:10:54+01:00
+MATRIX_EXTRA_DONE

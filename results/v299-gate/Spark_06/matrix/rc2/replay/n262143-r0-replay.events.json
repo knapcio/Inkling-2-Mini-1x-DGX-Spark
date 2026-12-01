@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ff0f950077054cefb6e279326e741e5b",
+    "object": "text_completion",
+    "created": 1796127791,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " observation",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ff0f950077054cefb6e279326e741e5b",
+    "object": "text_completion",
+    "created": 1796127791,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " records behaviour, evidence, constraints,",
+        "logprobs": null,
+        "finish_reason": "length",
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ff0f950077054cefb6e279326e741e5b",
+    "object": "text_completion",
+    "created": 1796127791,
+    "model": "inkling-2-mini",
+    "choices": [],
+    "usage": {
+      "prompt_tokens": 262143,
+      "total_tokens": 262151,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 262016
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "repository_tests": {
+    "local_cpu": {
+      "passed": 568,
+      "skipped": 41,
+      "effective_suites": 21,
+      "unresolved": [],
+      "note": "Pillow installed; prefill uses isolated startup; phoist CPU harness binds CUDA capture-state query to False. Linux/CUDA/source-dependent cases conditionally skip."
+    },
+    "retained_pinned_image": {
+      "passed": 591,
+      "skipped": 18,
+      "unresolved": []
+    }
+  },
+  "analyzer_negative_controls": {
+    "passed": 8,
+    "matrix": [
+      "original receipts accepted",
+      "cold mismatch rejected",
+      "unchanged mismatch rejected",
+      "restored receipts accepted"
+    ],
+    "gate": [
+      "original gate accepted",
+      "changed full-response hash rejected",
+      "missing full-response hash rejected",
+      "restored gate accepted"
+    ]
+  },
+  "static_checks": {
+    "launch_shell_syntax": "pass",
+    "python_compile": "pass",
+    "git_diff_check": "pass",
+    "publication_manifest_hashes": "pass",
+    "production_manifest_hashes": "pass",
+    "historical_readme_headlines_unchanged": "pass",
+    "spark06_gate_absent": "pass"
+  },
+  "leak_scan": {
+    "issues": [],
+    "scope": "Tracked text tree plus strict scan of staged additions; machine addresses, contact emails, credentials, local paths and generated-by attribution. Known Python mem[::10] slice is classified as code rather than an IPv6 address."
+  },
+  "finish_constraints": {
+    "remote_access": "read-only rsync of existing receipts",
+    "spark_gpu_use": false,
+    "containers_started": false,
+    "push": false
+  }
+}

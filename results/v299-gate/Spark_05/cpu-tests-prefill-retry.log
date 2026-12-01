@@ -1,0 +1,26 @@
+test_eligibility (test_prefill.BiasLayoutLogicTests.test_eligibility) ... ok
+test_image_batches_stay_eligible (test_prefill.BiasLayoutLogicTests.test_image_batches_stay_eligible) ... ok
+test_rel_forward_and_varlen (test_prefill.BiasLayoutLogicTests.test_rel_forward_and_varlen) ... ok
+test_visit_records_buffer_and_breakable (test_prefill.BiasLayoutLogicTests.test_visit_records_buffer_and_breakable) ... ok
+test_config (test_prefill.EnvTests.test_config) ... ok
+test_parse (test_prefill.EnvTests.test_parse) ... ok
+test_real_tree_if_present (test_prefill.EnvTests.test_real_tree_if_present) ... skipped 'set INKLING_PREFILL_TEST_SGLANG to an sglang package dir'
+test_source_checks (test_prefill.EnvTests.test_source_checks) ... ok
+test_routing (test_prefill.PartialBf16Tests.test_routing) ... ok
+test_install_and_patch (test_prefill.PlumbingTests.test_install_and_patch) ... ok
+test_noop_when_unset (test_prefill.PlumbingTests.test_noop_when_unset) ... ok
+test_sitecustomize_fatal (test_prefill.PlumbingTests.test_sitecustomize_fatal) ... ok
+test_composition (test_prefill.QkvrSplitTests.test_composition) ... ok
+test_plan (test_prefill.QkvrSplitTests.test_plan) ... ok
+test_values_and_fallbacks (test_prefill.QkvrSplitTests.test_values_and_fallbacks) ... ok
+test_gather_math_vs_stock_layout (test_prefill.ScaleLayoutTests.test_gather_math_vs_stock_layout)
+Emulate the stock per-routed-row writes and the quant_once gather with ... ok
+test_word_vs_byte (test_prefill.ScaleLayoutTests.test_word_vs_byte) ... ok
+test_reference_matches_rows (test_prefill.ShearLayoutTests.test_reference_matches_rows) ... ok
+test_simple_equals_stock_kernel (test_prefill.ShearLayoutTests.test_simple_equals_stock_kernel) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.357s
+
+OK (skipped=1)
+PREFILL_ISOLATION_RETRY=0

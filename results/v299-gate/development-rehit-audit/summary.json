@@ -1,0 +1,14 @@
+{
+  "checked": 192,
+  "unique": 192,
+  "mismatches": 0,
+  "working_state_changes": 0,
+  "replays": 4,
+  "replay_new_tokens": [
+    128,
+    128,
+    128,
+    128
+  ],
+  "retention_pass": true
+}

@@ -1,5 +1,25 @@
 # Credits
 
+- **Jason McCartney (Enntity)**, [SparkInkling](https://github.com/Enntity/sparkinkling/tree/995d43edf0b3e3ca938bbac8bbde8f0db261a043)
+  (`995d43edf0b3e3ca938bbac8bbde8f0db261a043`) and its
+  [Atlas engine](https://github.com/Enntity/atlas/tree/d69f6adfb7d1feb48a91fd18d1d7a4cab3ca9993)
+  (`d69f6adfb7d1feb48a91fd18d1d7a4cab3ca9993`), AGPL-3.0-only: exposing the exact-length replay gap
+  that motivated `inkling_rehit`. Idea only, no code copied; our implementation uses SGLang's existing real-state checkpoint machinery.
+- **Alex Ellis (OpenFaaS Ltd)**, [RigMark](https://github.com/alexellis/rigmark/tree/946394fa53db83a6865f6e3ae56594e1c299fb2a)
+  (`946394fa53db83a6865f6e3ae56594e1c299fb2a`, MIT), and **Jason McCartney**,
+  [SparkModelBench](https://github.com/Enntity/SparkModelBench/tree/2b9ce8ce5ec1ddb495dc94b8b31ec610ef044d80)
+  (`2b9ce8ce5ec1ddb495dc94b8b31ec610ef044d80`, protocol `293a44f`, AGPL-3.0): the raw-token,
+  fresh-salt cold/replay comparison protocol. Protocol credit only; the harness is independently written, with no AGPL code adapted.
+- **Jimmy Shong (Jiminator)**, **sgl-project/sglang** (Apache-2.0): upstream GB10 small-M MoE
+  [PR #53368](https://github.com/sgl-project/sglang/pull/53368) (`f1c826181a041817e40f6f722c23a6244e4d9d34`),
+  [PR #53370](https://github.com/sgl-project/sglang/pull/53370) (`0955d50cd065395a61718510652407ab2738b76e`)
+  and [PR #53557](https://github.com/sgl-project/sglang/pull/53557) (`c9ba1d029be8bc5f79115b8e95e0f5b172d46bfc`),
+  with dependency #53369 (`b5ac7734a94e30f020ea08f58ad496283acf5420`). Tried and rejected for this recipe:
+  routing / routing plus NVFP4 serving gains were −0.100% / −0.351%, below the +0.5% adoption gate.
+  No upstream MoE port code ships in v2.9.9; see [experiments](docs/experiments.md#v299-upstream-small-m-moe-port-rejected).
+- **SGLang contributors**, Apache-2.0: existing branch checkpoint, tracking, convolution gather and unified hybrid cache
+  used by rehit. The pinned CPU test excerpts retain their copyright and Apache-2.0 licence.
+
 - **Thinking Machines Lab** for Inkling-2-Mini, its NVFP4 / MXFP8 checkpoint and the bundled DSpark draft model
   (`mtp.safetensors`) ([model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini),
   [announcement](https://thinkingmachines.ai/news/inkling-2-mini/), Apache-2.0).

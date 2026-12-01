@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ec6592beef6c47bcaa1c3337b08b025a",
+    "object": "text_completion",
+    "created": 1796131178,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "Unique",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ec6592beef6c47bcaa1c3337b08b025a",
+    "object": "text_completion",
+    "created": 1796131178,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " cold",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ec6592beef6c47bcaa1c3337b08b025a",
+    "object": "text_completion",
+    "created": 1796131178,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "-pre",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ec6592beef6c47bcaa1c3337b08b025a",
+    "object": "text_completion",
+    "created": 1796131178,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "fill",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ec6592beef6c47bcaa1c3337b08b025a",
+    "object": "text_completion",
+    "created": 1796131178,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " nonce ",
+        "logprobs": null,
+        "finish_reason": "length",
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "ec6592beef6c47bcaa1c3337b08b025a",
+    "object": "text_completion",
+    "created": 1796131178,
+    "model": "inkling-2-mini",
+    "choices": [],
+    "usage": {
+      "prompt_tokens": 262272,
+      "total_tokens": 262280,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 262144
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,26 @@
+test_dflash_default_and_explicit_disable (test_launch.Launcher.test_dflash_default_and_explicit_disable) ... ok
+test_dspark_keeps_rehit_inactive (test_launch.Launcher.test_dspark_keeps_rehit_inactive) ... ok
+test_invalid_or_raw_switch_is_refused (test_launch.Launcher.test_invalid_or_raw_switch_is_refused) ... ok
+test_multimodal_profile_is_retained (test_launch.Launcher.test_multimodal_profile_is_retained) ... ok
+test_overlay_off_does_not_pass_rehit (test_launch.Launcher.test_overlay_off_does_not_pass_rehit) ... ok
+test_both_depth_and_gather_are_pinned (test_rehit.TestRehit.test_both_depth_and_gather_are_pinned) ... ok
+test_effective_prefix_tail_cutoff (test_rehit.TestRehit.test_effective_prefix_tail_cutoff) ... [inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+ok
+test_failed_import_callback_remains_armed (test_rehit.TestRehit.test_failed_import_callback_remains_armed) ... ok
+test_no_interior_page_or_offgrid_prefix (test_rehit.TestRehit.test_no_interior_page_or_offgrid_prefix) ... ok
+test_pinned_scheduler_selects_real_interior_window (test_rehit.TestRehit.test_pinned_scheduler_selects_real_interior_window) ... [inkling_rehit] first selection: prompt=8192 prefix=0 checkpoint=8064 selector=8065
+ok
+test_restores_branch_on_failure (test_rehit.TestRehit.test_restores_branch_on_failure) ... ok
+test_runtime_config_string_algorithm (test_rehit.TestRehit.test_runtime_config_string_algorithm) ... ok
+test_scope_and_existing_branch_priority (test_rehit.TestRehit.test_scope_and_existing_branch_priority) ... ok
+test_switch_and_signature_fail_closed (test_rehit.TestRehit.test_switch_and_signature_fail_closed) ... ok
+test_unaligned_and_short_prompts_keep_stock_metadata (test_rehit.TestRehit.test_unaligned_and_short_prompts_keep_stock_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.220s
+
+OK

@@ -1,0 +1,14 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "inkling-2-mini",
+      "object": "model",
+      "created": 1796130580,
+      "owned_by": "sglang",
+      "root": "inkling-2-mini",
+      "parent": null,
+      "max_model_len": 270336
+    }
+  ]
+}

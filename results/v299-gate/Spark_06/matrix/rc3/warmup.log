@@ -1,0 +1,7 @@
+warm: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 73.07, "geomean_tok_s": 77.61, "aggregate_tok_s": 75.47, "median_ttft_ms": 155.3, "truncated_frac": 0.967, "reasoning_token_frac": 0.783, "reasoning_char_frac": 0.829, "median_step_ms": 37.24, "median_tokens_per_step": 2.695, "steps_source": "response", "median_accept_rate": 0.2458, "median_draft_per_step": 7.0}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.122, "drift_pct_all": 0.122}}
+wrote $HOME/inkling/r2/rc299-work/results/matrix/rc3/warmup/warm-sbquick.json (1.3 min)
+{"label": "warm-think-c8", "started": "2026-12-01T13:57:40+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 105.61, "completion_tokens": 29373, "aggregate_tok_s": 278.1, "per_request_decode_tok_s_median": 39.9, "ttft_median_s": 0.59, "length_finishes": 13}
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+32K      32703.0  6.149      5318.4      0.256        32640.0   70.2 [51.5, 95.8]        -         -
+wrote $HOME/inkling/r2/rc299-work/results/matrix/rc3/warmup/warm-longctx32k.json (0.6 min)
+{"label": "warm", "sb_quick_all": 77.61, "sb_quick_prose": 68.53, "failed": 0, "tok_per_step": 2.695, "ttft_ms": 155.3, "think_c8": 278.1, "prefill32k": 5318.4, "ttft32k_cold": 6.149, "decode32k": 70.245}

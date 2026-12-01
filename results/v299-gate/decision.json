@@ -1,0 +1,10 @@
+{
+  "rehit_default": 0,
+  "opt_in": "REHIT=1",
+  "matrix_sha256": "b70b425b24427ff7ef95a976498e00b9eec33a47155ca2cdcd57becd932ed33a",
+  "paired_startups_per_box": 5,
+  "pairs_per_cell_per_arm": 8,
+  "full_gate_default": "REHIT=0",
+  "reason": "Astra B2: eligible concurrent replay, eviction, flush/reuse and SWA-boundary lifecycle qualification is missing. Changed-schedule divergences lack first-divergence logits. Aligned append chains also pay an extra page and measured latency.",
+  "selected_evidence": "First completed matrix on each box, before Spark_06 requalification; clean Spark_05 full gate and MM/DSpark smokes. Spark_06 gate superseded for foreign-container overlap and excluded."
+}

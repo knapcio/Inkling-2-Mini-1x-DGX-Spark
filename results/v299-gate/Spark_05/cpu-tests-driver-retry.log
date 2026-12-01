@@ -1,0 +1,75 @@
+RETRY_SUITE tests/phoist
+test_bank_patch (test_phoist.Mapping.test_bank_patch) ... ok
+test_fallthrough (test_phoist.Mapping.test_fallthrough) ... ok
+test_interleaved_banks (test_phoist.Mapping.test_interleaved_banks) ... ok
+test_locate (test_phoist.Mapping.test_locate) ... ok
+test_option_a_gating (test_phoist.Mapping.test_option_a_gating) ... ok
+test_prepare_once_per_bank_and_reuse (test_phoist.Mapping.test_prepare_once_per_bank_and_reuse) ... ok
+test_reload_in_place (test_phoist.Mapping.test_reload_in_place) ... ok
+test_self_check (test_phoist.Mapping.test_self_check) ... [inkling_phoist] self-check MISMATCH at 16 rows, core layer 0 attn: hoist disabled (pfuse runs)
+ok
+test_tolerance (test_phoist.Mapping.test_tolerance) ... ok
+test_two_models_own_packs (test_phoist.Mapping.test_two_models_own_packs) ... ok
+test_sources (test_phoist.Switch.test_sources) ... /tmp/rc299-tests/overlay/tests/phoist/test_phoist.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3g3r8jqf/srt/models/inkling_common/inkling2_loop.py' mode='w' encoding='utf-8'>
+  open(p, "w").write("\n".join(needles))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3g3r8jqf/srt/models/inkling2.py' mode='w' encoding='utf-8'>
+  open(p, "w").write("\n".join(needles))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/inkling_phoist/__init__.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3g3r8jqf/srt/models/inkling_common/inkling2_loop.py' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/inkling_phoist/__init__.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3g3r8jqf/srt/models/inkling2.py' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3g3r8jqf/srt/models/inkling_common/inkling2_loop.py' mode='w' encoding='utf-8'>
+  open(os.path.join(d, rel), "w").write("\n".join(needles[:-1]))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_switch (test_phoist.Switch.test_switch) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.153s
+
+OK
+RETRY_SUITE tests/prefill
+test_eligibility (test_prefill.BiasLayoutLogicTests.test_eligibility) ... ok
+test_image_batches_stay_eligible (test_prefill.BiasLayoutLogicTests.test_image_batches_stay_eligible) ... ok
+test_rel_forward_and_varlen (test_prefill.BiasLayoutLogicTests.test_rel_forward_and_varlen) ... ok
+test_visit_records_buffer_and_breakable (test_prefill.BiasLayoutLogicTests.test_visit_records_buffer_and_breakable) ... ok
+test_config (test_prefill.EnvTests.test_config) ... ok
+test_parse (test_prefill.EnvTests.test_parse) ... ok
+test_real_tree_if_present (test_prefill.EnvTests.test_real_tree_if_present) ... skipped 'set INKLING_PREFILL_TEST_SGLANG to an sglang package dir'
+test_source_checks (test_prefill.EnvTests.test_source_checks) ... ok
+test_routing (test_prefill.PartialBf16Tests.test_routing) ... ok
+test_install_and_patch (test_prefill.PlumbingTests.test_install_and_patch) ... FAIL
+test_noop_when_unset (test_prefill.PlumbingTests.test_noop_when_unset) ... ok
+test_sitecustomize_fatal (test_prefill.PlumbingTests.test_sitecustomize_fatal) ... ok
+test_composition (test_prefill.QkvrSplitTests.test_composition) ... ok
+test_plan (test_prefill.QkvrSplitTests.test_plan) ... ok
+test_values_and_fallbacks (test_prefill.QkvrSplitTests.test_values_and_fallbacks) ... ok
+test_gather_math_vs_stock_layout (test_prefill.ScaleLayoutTests.test_gather_math_vs_stock_layout)
+Emulate the stock per-routed-row writes and the quant_once gather with ... ok
+test_word_vs_byte (test_prefill.ScaleLayoutTests.test_word_vs_byte) ... ok
+test_reference_matches_rows (test_prefill.ShearLayoutTests.test_reference_matches_rows) ... ok
+test_simple_equals_stock_kernel (test_prefill.ShearLayoutTests.test_simple_equals_stock_kernel) ... ok
+
+======================================================================
+FAIL: test_install_and_patch (test_prefill.PlumbingTests.test_install_and_patch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rc299-tests/overlay/tests/prefill/test_prefill.py", line 570, in test_install_and_patch
+    self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+AssertionError: 1 != 0 : [inkling_prefill pid=62] enabled qkvr_split(min_m=128,out=strided) bias_layout quant_once(min_t=256) partial_bf16
+Traceback (most recent call last):
+  File "<string>", line 60, in <module>
+AssertionError
+('qkvr_split', 'bias_layout', 'quant_once', 'partial_bf16')
+['[redacted-email]_attention_v4_sm120', '[redacted-email]_common.attn', '[redacted-email]_common.inkling2_moe', '[redacted-email]2_experts_sm120']
+['sglang.srt.models.inkling_common.inkling2_attn']
+
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.549s
+
+FAILED (failures=1, skipped=1)

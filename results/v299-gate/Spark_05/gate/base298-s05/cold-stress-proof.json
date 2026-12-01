@@ -1,0 +1,13 @@
+{
+  "prompt_tokens": 240104,
+  "needle_seconds": 108.1,
+  "needle_pass": true,
+  "first_chunk": {
+    "time_utc": "2026-12-01T15:09:05+00:00",
+    "new": 8192,
+    "cached": 0,
+    "pending": 231912,
+    "line": "[2026-12-01 15:09:05 PID133] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.01, window_1023 token usage: 0.29, mamba usage: 0.15, #running-req: 24, #queue-req: 0, #pending-token: 231912, cuda graph: True, input throughput (token/s): 401.14"
+  },
+  "cold": true
+}

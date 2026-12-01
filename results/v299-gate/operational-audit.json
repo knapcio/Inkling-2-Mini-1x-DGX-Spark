@@ -1,0 +1,199 @@
+{
+  "scope": "First completed five-startup-pair matrices on both boxes; clean Spark_05 gate and smokes only. Spark_06 gate superseded after foreign-container overlap and excluded. Replacement runs are not used.",
+  "boxes": {
+    "05": {
+      "sessions": [
+        {
+          "session": "gate/base298-s05",
+          "first_sample": "2026-12-01T15:21:14+01:00",
+          "last_sample": "2026-12-01T16:13:14+01:00",
+          "mem_min_gib": 4.53453,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "gate/rc299-s05",
+          "first_sample": "2026-12-01T16:13:16+01:00",
+          "last_sample": "2026-12-01T17:05:36+01:00",
+          "mem_min_gib": 4.00521,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base1",
+          "first_sample": "2026-12-01T12:20:39+01:00",
+          "last_sample": "2026-12-01T12:49:35+01:00",
+          "mem_min_gib": 32.5108,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base2",
+          "first_sample": "2026-12-01T13:16:00+01:00",
+          "last_sample": "2026-12-01T13:35:34+01:00",
+          "mem_min_gib": 33.7912,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base3",
+          "first_sample": "2026-12-01T13:55:07+01:00",
+          "last_sample": "2026-12-01T14:07:47+01:00",
+          "mem_min_gib": 29.645,
+          "foreign_intervals_from_history": 9
+        },
+        {
+          "session": "matrix/base4",
+          "first_sample": "2026-12-01T14:20:28+01:00",
+          "last_sample": "2026-12-01T14:33:07+01:00",
+          "mem_min_gib": 33.9148,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base5",
+          "first_sample": "2026-12-01T14:45:40+01:00",
+          "last_sample": "2026-12-01T14:58:23+01:00",
+          "mem_min_gib": 33.9193,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc1",
+          "first_sample": "2026-12-01T12:49:37+01:00",
+          "last_sample": "2026-12-01T13:16:00+01:00",
+          "mem_min_gib": 33.9154,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc2",
+          "first_sample": "2026-12-01T13:35:35+01:00",
+          "last_sample": "2026-12-01T13:55:02+01:00",
+          "mem_min_gib": 33.314,
+          "foreign_intervals_from_history": 6
+        },
+        {
+          "session": "matrix/rc3",
+          "first_sample": "2026-12-01T14:07:49+01:00",
+          "last_sample": "2026-12-01T14:20:27+01:00",
+          "mem_min_gib": 33.5075,
+          "foreign_intervals_from_history": 5
+        },
+        {
+          "session": "matrix/rc4",
+          "first_sample": "2026-12-01T14:33:07+01:00",
+          "last_sample": "2026-12-01T14:45:40+01:00",
+          "mem_min_gib": 33.5594,
+          "foreign_intervals_from_history": 1
+        },
+        {
+          "session": "matrix/rc5",
+          "first_sample": "2026-12-01T14:58:24+01:00",
+          "last_sample": "2026-12-01T15:11:02+01:00",
+          "mem_min_gib": 33.6297,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "smoke/dspark-s05",
+          "first_sample": "2026-12-01T17:11:52+01:00",
+          "last_sample": "2026-12-01T17:19:15+01:00",
+          "mem_min_gib": 5.34868,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "smoke/mm-s05",
+          "first_sample": "2026-12-01T17:05:41+01:00",
+          "last_sample": "2026-12-01T17:11:50+01:00",
+          "mem_min_gib": 8.2763,
+          "foreign_intervals_from_history": 0
+        }
+      ],
+      "event_source_hashes": [
+        {
+          "file": "container-events.txt",
+          "sha256": "a518ffe3160f9e2458a761ef25a9cb844142c75450a1b4ae03e6e0eb2dd2d146"
+        },
+        {
+          "file": "container-events-gap.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "06": {
+      "sessions": [
+        {
+          "session": "matrix/base1",
+          "first_sample": "2026-12-01T12:48:10+01:00",
+          "last_sample": "2026-12-01T13:14:58+01:00",
+          "mem_min_gib": 34.3276,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base2",
+          "first_sample": "2026-12-01T13:34:36+01:00",
+          "last_sample": "2026-12-01T13:54:18+01:00",
+          "mem_min_gib": 33.8322,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base3",
+          "first_sample": "2026-12-01T14:07:00+01:00",
+          "last_sample": "2026-12-01T14:19:46+01:00",
+          "mem_min_gib": 34.6962,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base4",
+          "first_sample": "2026-12-01T14:32:35+01:00",
+          "last_sample": "2026-12-01T14:45:23+01:00",
+          "mem_min_gib": 34.704,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/base5",
+          "first_sample": "2026-12-01T14:58:05+01:00",
+          "last_sample": "2026-12-01T15:10:54+01:00",
+          "mem_min_gib": 34.4582,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc1",
+          "first_sample": "2026-12-01T12:20:41+01:00",
+          "last_sample": "2026-12-01T12:48:09+01:00",
+          "mem_min_gib": 34.4907,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc2",
+          "first_sample": "2026-12-01T13:15:00+01:00",
+          "last_sample": "2026-12-01T13:34:35+01:00",
+          "mem_min_gib": 33.7722,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc3",
+          "first_sample": "2026-12-01T13:54:19+01:00",
+          "last_sample": "2026-12-01T14:06:59+01:00",
+          "mem_min_gib": 34.5296,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc4",
+          "first_sample": "2026-12-01T14:19:46+01:00",
+          "last_sample": "2026-12-01T14:32:35+01:00",
+          "mem_min_gib": 33.9622,
+          "foreign_intervals_from_history": 0
+        },
+        {
+          "session": "matrix/rc5",
+          "first_sample": "2026-12-01T14:45:24+01:00",
+          "last_sample": "2026-12-01T14:58:04+01:00",
+          "mem_min_gib": 34.6653,
+          "foreign_intervals_from_history": 0
+        }
+      ],
+      "event_source_hashes": [
+        {
+          "file": "container-events.txt",
+          "sha256": "6903439e79aaf783329faa9d4d2df2eb684ffb0ef154a8ece4555316e9768961"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "note": "Original matrices are retained per release scope as descriptive replay/append evidence; historical unrelated CPU-container overlap is disclosed, so small timing differences are not isolated causal estimates. No concurrency/eviction qualification is claimed. Spark_05 final cleanup receipts predate the drafter handoff and are historical, not a current machine census."
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "Unique",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " cold",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "-pre",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "fill",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " nonce",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": " ",
+        "logprobs": null,
+        "finish_reason": "length",
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "e16a91d2d27240a9a42036b5eae43e62",
+    "object": "text_completion",
+    "created": 1796127063,
+    "model": "inkling-2-mini",
+    "choices": [],
+    "usage": {
+      "prompt_tokens": 33024,
+      "total_tokens": 33032,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 32768
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+]

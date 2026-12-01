@@ -1,0 +1,53 @@
+[
+  {
+    "id": "0f288ef089a34f5da7e2d43d3dac35ab",
+    "object": "text_completion",
+    "created": 1796127351,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "\n",
+        "logprobs": null,
+        "finish_reason": null,
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "0f288ef089a34f5da7e2d43d3dac35ab",
+    "object": "text_completion",
+    "created": 1796127351,
+    "model": "inkling-2-mini",
+    "choices": [
+      {
+        "index": 0,
+        "text": "Tool result: the operation succeeded",
+        "logprobs": null,
+        "finish_reason": "length",
+        "matched_stop": null
+      }
+    ],
+    "usage": null
+  },
+  {
+    "id": "0f288ef089a34f5da7e2d43d3dac35ab",
+    "object": "text_completion",
+    "created": 1796127351,
+    "model": "inkling-2-mini",
+    "choices": [],
+    "usage": {
+      "prompt_tokens": 262272,
+      "total_tokens": 262280,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 262016
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+]

@@ -1902,3 +1902,85 @@ before any serving run.
   needs long contexts (1.15-1.27x at 128K).
 - **Prefill cost.** The window gather would also have cost 13.4 ms per 8K prefill chunk.
 - **Status.** The build stays out of the release; `KV12S_SWA` does not exist in the recipe.
+
+
+## v2.9.9 upstream small-M MoE port: rejected
+
+Jimmy Shong (Jiminator)'s SGLang #53368 routing and #53370 NVFP4 chain (including #53369 dependencies,
+with #53557's MXFP8 scope restriction) were ported for an experiment on Spark_05.
+The image and v2.9.8 default levers were unchanged. Same-boot order was base / routing / routing+NVFP4,
+repeated twice; every server start had a discarded screen warm-up.
+
+| Quick decode geomean, tok/s | Base | Routing | Routing + NVFP4 |
+|---|---:|---:|---:|
+| Repetition 1 | 75.53 | 75.22 | 75.09 |
+| Repetition 2 | 75.41 | 75.57 | 75.32 |
+| Geometric-mean serving gain | reference | −0.100% | −0.351% |
+
+These complete ports **did not qualify for v2.9.9** under the owner's +0.5% serving adoption gate. The small effects and two startup blocks do not establish equivalence or close the underlying ideas. Routing passed 3,013 parity cases; the NVFP4 chain passed
+896 stage/replay checks, with zero mismatches. Each arm passed quality guard 30/30 and sanity 11/11;
+quick greedy outputs matched all 32 controls. Routing metadata at M=8 improved 6.144→4.096 µs in cold
+microbenchmarks, but the NVFP4 chain at M=8 slowed 687.584→699.728 µs and at M=64 slowed
+1856.608→1978.368 µs. Those microbenchmarks did not translate into an aggregate serving gain in these two startup blocks.
+
+Decision: **rejected for v2.9.9; no port code, launch switch or dependency ships**. #53299 was source-compared only,
+never ported or measured. These are development results, separate from the v2.9.9 release gate.
+The compact original experiment receipts are retained in `results/v299-upmoe-rejected/`.
+See [credits](../CREDITS.md) for the author, upstream commit pins and Apache-2.0 licence.
+
+## v2.9.9 exact-length replay checkpoint
+
+**Rehit is opt-in (`REHIT=1`); the default is `REHIT=0`. Concurrency and eviction qualification is still missing.**
+The sequential matrix does not qualify eligible concurrent replays, shared/distinct salts under concurrency,
+eviction pressure, flush/reuse or SWA-boundary lifecycle behavior. The default-off agent/stress runs do not activate
+those paths. Changed schedules can change greedy output; first-divergence token/logit diagnostics were not captured,
+so the differences are not established near-ties. Keep the feature opt-in pending that work (Astra B2).
+
+`inkling_rehit` selects SGLang's existing real convolution/SWA checkpoint at prompt length minus 128.
+It preserves branch priority and restores the temporary request field in `finally`; source/signature checks fail closed.
+The hook changes no target weights, equations, sampling or acceptance logic. It adds no GPU buffer, state slot,
+kernel or forward. Cold execution uses the same operations and working states. Replay scheduling is F class.
+Production Python/JSON files match the development implementation byte-for-byte; the prior real-state audit found
+zero mismatches across 192 convolution visit/stream states and zero working-state changes. That audit is development
+correctness evidence, separate from this sequential timing matrix. Jason McCartney / Enntity SparkInkling (Atlas)
+supplied the idea only; no code was copied.
+
+| Raw input tokens | Spark_05 base → Rehit, s | Spark_06 base → Rehit, s | Cached / new rows: base → Rehit |
+|---:|---:|---:|---|
+| 30,000 | 0.168 → 0.170 | 0.166 → 0.167 | 29952/48 → 29952/48 |
+| 32,767 | 0.197 → 0.198 | 0.194 → 0.190 | 32640/127 → 32640/127 |
+| 32,768 | 1.667 → 0.195 | 1.668 → 0.192 | 24576/8192 → 32640/128 |
+| 32,769 | 0.108 → 0.107 | 0.106 → 0.105 | 32768/1 → 32768/1 |
+| 262,143 | 0.457 → 0.450 | 0.434 → 0.432 | 262016/127 → 262016/127 |
+| 262,144 | 4.624 → 0.468 | 4.574 → 0.447 | 253952/8192 → 262016/128 |
+| 262,145 | 0.344 → 0.348 | 0.336 → 0.330 | 262144/1 → 262144/1 |
+
+| Raw matrix output identity | Spark_05 | Spark_06 |
+|---|---:|---:|
+| Cold | 72/72 | 72/72 |
+| Unchanged schedule | 40/40 | 40/40 |
+| Changed schedule | 40/64 | 40/64 |
+
+Cold and unchanged-schedule mismatches now add qualification errors and produce a failing exit status.
+Negative controls independently change both output classes and verify rejection. Changed-schedule differences
+remain visible and prevent claims of universal greedy identity; there are 24 such divergences per box.
+
+First +128 aligned append penalties are +19.3%/+19.0% at 32K and +11.7%/+8.5% at 256K.
+
+The release retains the **first completed replay matrix, before the Spark_06 requalification**, on each box:
+five independent paired startups, eight samples per arm/cell (three in startup 1, two in startup 2, one each in 3–5).
+Spark_05 uses base/ON order and Spark_06 ON/base. Each start has a discarded screen warm-up; cold requests use fresh
+salts and identical replays reuse the salt and input. Requests use raw `/v1/completions` token-ID lists, eight outputs,
+T=0 and ignore-eos. Tokenization and JSON encoding are outside TTFT. This independently written protocol credits
+RigMark (Alex Ellis) / SparkModelBench; see [CREDITS](../CREDITS.md).
+Controls: context 270336, memory fraction 0.85, SWA ratio 0.037, page 128, prefill chunk/max 8192,
+matched global/SWA pools 1330432/49152 and cache reporting enabled. Cached + new rows and usage are checked.
+Medians below summarize all eight samples; `matrix-summary.json` retains startup-cluster bootstrap intervals and samples.
+Historical unrelated CPU-container overlap prompted replacement runs; the owner retained these first matrices as
+descriptive sequential evidence. Small timing deltas are not isolated causal estimates. Replacement data is excluded.
+
+**Spark_06 full gate is superseded because a foreign container overlapped. Its numbers are excluded from this release.**
+Only the clean Spark_05 full gate and compatibility smokes qualify the final default-off release. No GPU rerun was
+performed to finish the release; Sparks 05/06 belong to the drafter program.
+
+[Complete append table and clean default-off gate](benchmarks.md#v299-release-gate-and-exact-replay).

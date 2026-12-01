@@ -1,0 +1,11 @@
+{
+  "base_commit": "426bc928f46a245212f72f2dfe776283b80307da",
+  "sglang_image": "lmsysorg/sglang@sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de",
+  "production_files": {
+    "overlay/inkling_rehit/sources.json": "93d9fd941352f1451f0e4007da7c910b9e650f55b6505b175dac19b47d538ccb",
+    "overlay/inkling_rehit/__init__.py": "c85bddb99a73b2d4fac0eb9c923f96b9ae261e18b1831cadf339769fd83dc4b8",
+    "overlay/inkling_rehit/_sources.py": "2104e693d0293a1ad3bfdc87af550348ae40d6e6fc76b61bf1a0163259670384",
+    "overlay/inkling_rehit/_hook.py": "39f2cdce5fc44de0d30ac0d955694b94a9c6b73373f4d90e413bbd0a69f40973"
+  },
+  "same_production_code_as_development_qualification": true
+}

@@ -6,7 +6,7 @@ draft model [incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inklin
 SGLang, plus a set of import-time speed overlays that leave the target model's output distribution as it is
 ([what "exact" means here](docs/quality.md#quality-checks)).
 
-**Current release: v2.9.7 (2026-11-26)**, the final release of this round of speed work.
+**Current release: v2.9.9 (2026-12-01)**, with an opt-in exact-length replay checkpoint.
 [Changelog](CHANGELOG.md) · [Benchmarks](docs/benchmarks.md) · [Levers](docs/levers.md) ·
 [Running it](docs/running.md) · [Quality](docs/quality.md) · [Experiments](docs/experiments.md)
 
@@ -60,6 +60,21 @@ v2.9.7 = mean of two Sparks, from the qualification runs on its serving path; st
 > long-context single-user work, `SPEC=dspark` is the faster choice
 > ([details](docs/benchmarks.md#long-context-vs-the-dspark-profile)).
 
+### Opt-in exact replay (`REHIT=1`, default off)
+
+Immediate raw-token replay TTFT, median seconds from five paired startups and eight samples per cell on each box:
+
+| Input tokens | Spark_05 base → Rehit | Spark_06 base → Rehit |
+|---:|---:|---:|
+| 32,768 | 1.667 → 0.195 s | 1.668 → 0.192 s |
+| 262,144 | 4.624 → 0.468 s | 4.574 → 0.447 s |
+
+Aligned replay extends 128 rows instead of 8192. Growing aligned prompts can pay an extra page and were slower;
+changed schedules can change greedy text. **Concurrency and eviction qualification is still missing.**
+These are the first completed matrices, before the Spark_06 requalification; controls use context 270336.
+[Full replay/append matrix, provenance and clean Spark_05 default-off gate](docs/benchmarks.md#v299-release-gate-and-exact-replay).
+The other headline numbers above retain their stated historical release labels.
+
 ## Quick start
 
 Needs one DGX Spark with DGX OS and ~80 GB of disk; details in [docs/running.md](docs/running.md).
@@ -84,8 +99,8 @@ memory. [Using it](docs/running.md#using-it) covers reasoning effort, tools and 
 ## What's inside
 
 One default profile: SGLang `lmsysorg/sglang:inkling-2-mini`, pinned by digest, drafting with DFlash2 (pinned at
-revision `4f9088ea`, sha256-checked on the host and inside the container), and twenty-four overlay packages
-(`overlay/`, on by default, `OVERLAY=0` disables them). The main levers:
+revision `4f9088ea`, sha256-checked on the host and inside the container), and an import-time overlay stack
+(`overlay/`, `OVERLAY=0` disables it; individual opt-ins are listed below). The main levers:
 
 - **DFlash2 drafter** (incoai): a 5-layer block-diffusion draft with a 2,048-token window and a 16-candidate
   selector; tokens per step x1.25 against stock DSpark. [Drafter levers](docs/levers.md#drafter-and-dflash-levers-default-profile)
@@ -98,6 +113,7 @@ revision `4f9088ea`, sha256-checked on the host and inside the container), and t
 - **Agent loops and the prefix cache:** the [prefix tail](docs/levers.md#prefix-tail),
   [draft-tail snapshots](docs/levers.md#draft-tail-snapshots) and the
   [prompt-end cache touch](docs/levers.md#prefix-cache-in-agent-loops-prompt-end-touch).
+- **Exact-length replay checkpoint (opt-in):** `REHIT=1` keeps a real pre-terminal checkpoint for aligned repeated prompts. Growing aligned prompts can pay one extra page; the release default is off. [Rehit](docs/levers.md#exact-length-replay-checkpoint)
 - **Prompt copy for long documents:** decode at 32K +10-14 %.
   [Prompt copy](docs/levers.md#prompt-copy-for-long-documents)
 - **Packed 12-bit global KV store:** exactly coded, bit-identical KV with 1.33x fewer bytes.
@@ -119,6 +135,7 @@ speedbench full, all 73 prompts, c1 tok/s (mean of the Sparks it was run on). Ev
 
 | release | speedbench all-73 | headline change |
 |---|---:|---|
+| [v2.9.9](CHANGELOG.md#v299-2026-12-01) | 74.22 | opt-in replay checkpoint; Spark_05 gate; lifecycle qualification pending |
 | [v2.9.8](CHANGELOG.md#v298-2026-11-27) | **73.75** | image input, also with the packed KV store (`MM=1`, opt-in); text unchanged |
 | [v2.9.7](CHANGELOG.md#v297-2026-11-26) | 73.36 | MXFP8 drafter context projections opt-in (`DFLASH_CTX8=1`); serving code = v2.9.5 |
 | [v2.9.6](CHANGELOG.md#v296-2026-11-26) | 74.28 | MXFP8 copies of the drafter's context projections (code c8 -2.3 to -2.6 % on one Spark) |

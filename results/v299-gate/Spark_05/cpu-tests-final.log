@@ -1,0 +1,912 @@
+SUITE tests/dfaccept
+test_masses_equal_dense (test_dfaccept.SparseVsDense.test_masses_equal_dense) ... ok
+test_tau_and_bonus_law (test_dfaccept.SparseVsDense.test_tau_and_bonus_law) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.021s
+
+OK
+SUITE tests/dfbytes
+test_cuda_errors_are_fatal (test_ctx8.Ctx8Dispatch.test_cuda_errors_are_fatal) ... [inkling_dfbytes pid=9] ctx8: stacked context K/V (256, 128) (2 layers) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+ok
+test_fc_dispatch (test_ctx8.Ctx8Dispatch.test_fc_dispatch) ... [inkling_dfbytes pid=9] ctx8: context fc (128, 256) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: first fc call on b12x MXFP8 (8 rows)
+[inkling_dfbytes pid=9] ctx8: fc call kept BF16: not contiguous / 16-byte aligned (logged once)
+[inkling_dfbytes pid=9] ctx8: fc call kept BF16: torch.float32 on cpu (logged once)
+[inkling_dfbytes pid=9] ctx8: fc call kept BF16: K 128 != 256 (logged once)
+ok
+test_fc_reload_refreshes_in_place (test_ctx8.Ctx8Dispatch.test_fc_reload_refreshes_in_place) ... [inkling_dfbytes pid=9] ctx8: context fc (128, 256) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: context fc (128, 256) -> 0.0 MB MXFP8 (refreshed in place)
+ok
+test_fc_serving_error_falls_back_for_good (test_ctx8.Ctx8Dispatch.test_fc_serving_error_falls_back_for_good) ... [inkling_dfbytes pid=9] ctx8: context fc (128, 256) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: fc b12x call failed (NotImplementedError: b12x: unsupported); stock BF16 from now on
+ok
+test_fc_unsupported_stays_stock (test_ctx8.Ctx8Dispatch.test_fc_unsupported_stays_stock) ... [inkling_dfbytes pid=9] ctx8: context fc stays BF16: a quantized or TP-split fc
+[inkling_dfbytes pid=9] ctx8: context fc stays BF16: the fc is Linear (needs an nn.Linear without bias)
+[inkling_dfbytes pid=9] ctx8: context fc stays BF16: set-up failed (ValueError: no b12x tactic for this shape)
+ok
+test_ineligible_weight (test_ctx8.Ctx8Dispatch.test_ineligible_weight) ... ok
+test_kv_dispatch_and_same_writes (test_ctx8.Ctx8Dispatch.test_kv_dispatch_and_same_writes) ... [inkling_dfbytes pid=9] ctx8: stacked context K/V (256, 128) (2 layers) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: first K/V call on b12x MXFP8 (8 rows)
+ok
+test_kv_fallbacks (test_ctx8.Ctx8Dispatch.test_kv_fallbacks) ... [inkling_dfbytes pid=9] ctx8: stacked context K/V (256, 128) (2 layers) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: K/V call kept BF16: not contiguous / 16-byte aligned (logged once)
+[inkling_dfbytes pid=9] ctx8: K/V call kept BF16: torch.float32 on cpu (logged once)
+ok
+test_kv_partial_workspace_write_then_recoverable_error (test_ctx8.Ctx8Dispatch.test_kv_partial_workspace_write_then_recoverable_error)
+The GEMM writes part of the workspace, then fails recoverably: the stock rerun writes each layer once, with ... [inkling_dfbytes pid=9] ctx8: stacked context K/V (256, 128) (2 layers) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: K/V b12x call failed (ValueError: b12x: no valid tactic); stock BF16 from now on
+ok
+test_kv_serving_error_reruns_stock (test_ctx8.Ctx8Dispatch.test_kv_serving_error_reruns_stock) ... [inkling_dfbytes pid=9] ctx8: stacked context K/V (256, 128) (2 layers) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: stacked context K/V (256, 128) (2 layers) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: K/V b12x call failed (NotImplementedError: b12x: unsupported); stock BF16 from now on
+ok
+test_kv_unsupported_stays_stock (test_ctx8.Ctx8Dispatch.test_kv_unsupported_stays_stock) ... [inkling_dfbytes pid=9] ctx8: stacked context K/V stays BF16: torch.bfloat16 on cpu (needs CUDA BF16)
+[inkling_dfbytes pid=9] ctx8: stacked context K/V stays BF16: set-up failed (ValueError: no b12x tactic for this shape)
+ok
+test_load_wrappers_chain_with_mx8 (test_ctx8.Ctx8Dispatch.test_load_wrappers_chain_with_mx8)
+ctx8 and mx8 both wrap load_weights: each prepare runs once per load, in either order. ... [inkling_dfbytes pid=9] ctx8: context fc (128, 256) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+[inkling_dfbytes pid=9] ctx8: context fc (128, 256) -> 0.0 MB MXFP8, 1 tile plans over rows 1..256 warmed in 0.0 s
+ok
+test_why_not (test_ctx8.Ctx8Dispatch.test_why_not) ... ok
+test_worker_marks_both_models (test_ctx8.Ctx8Dispatch.test_worker_marks_both_models) ... [inkling_dfbytes pid=9] ctx8: online weight updates refused while the MXFP8 context copies are in use (2 models marked)
+ok
+test_aux_graph_leaves_ctx8_off (test_ctx8.InstallWiring.test_aux_graph_leaves_ctx8_off) ... [inkling_dfbytes pid=9] ctx8 not armed: the DFLASH aux CUDA graphs are requested (SGLANG_OPT_DFLASH_AUX_GRAPH); the context projections stay BF16
+ok
+test_bad_value_refuses (test_ctx8.InstallWiring.test_bad_value_refuses) ... ok
+test_ctx8_alone_hooks_both_modules (test_ctx8.InstallWiring.test_ctx8_alone_hooks_both_modules) ... [inkling_dfbytes pid=9] armed: ctx8 (context fc + stacked K/V on b12x MXFP8 for rows 1..128)
+ok
+test_off_hooks_nothing (test_ctx8.InstallWiring.test_off_hooks_nothing) ... ok
+test_aux_graph_requested (test_ctx8.ParseCtx8.test_aux_graph_requested) ... ok
+test_parse (test_ctx8.ParseCtx8.test_parse) ... ok
+test_check_module_refuses_a_changed_file (test_ctx8.Pins.test_check_module_refuses_a_changed_file) ... ok
+test_digest_and_mismatch (test_ctx8.Pins.test_digest_and_mismatch) ... ok
+test_pins_match_image_source_when_present (test_ctx8.Pins.test_pins_match_image_source_when_present)
+With INKLING_SGLANG_SRC=<the pinned image's python/sglang directory>, the pins must match it. ... skipped 'INKLING_SGLANG_SRC not set'
+test_dispatch_rows (test_dfbytes.Mx8w.test_dispatch_rows) ... ok
+test_parse (test_dfbytes.Parse.test_parse) ... ok
+test_patch_dflash (test_dfbytes.Wiring.test_patch_dflash) ... ok
+test_worker_builds_hot_before_capture (test_dfbytes.Wiring.test_worker_builds_hot_before_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.246s
+
+OK (skipped=1)
+SUITE tests/dftail
+test_bound_capped_at_snapshot_end (test_dftail_ab_cpu.Covered.test_bound_capped_at_snapshot_end) ... ok
+test_endpoint_below_window_needs_no_restore (test_dftail_ab_cpu.Covered.test_endpoint_below_window_needs_no_restore) ... ok
+test_repeated_prompt_reuses_cache_and_restores (test_dftail_ab_cpu.Covered.test_repeated_prompt_reuses_cache_and_restores) ... ok
+test_same_batch_two_reservations_of_one_slot (test_dftail_ab_cpu.Covered.test_same_batch_two_reservations_of_one_slot) ... ok
+test_short_prompt_full_window (test_dftail_ab_cpu.Covered.test_short_prompt_full_window) ... ok
+test_all_slots_pinned_skips_the_capture (test_dftail_ab_cpu.Eviction.test_all_slots_pinned_skips_the_capture) ... ok
+test_forward_bumps_the_epoch (test_dftail_ab_cpu.Eviction.test_forward_bumps_the_epoch) ... ok
+test_lapsed_reservation_never_unpins_a_current_one (test_dftail_ab_cpu.Eviction.test_lapsed_reservation_never_unpins_a_current_one) ... ok
+test_pin_expires_after_a_forward (test_dftail_ab_cpu.Eviction.test_pin_expires_after_a_forward) ... ok
+test_pin_survives_a_drain_between_lookup_and_restore (test_dftail_ab_cpu.Eviction.test_pin_survives_a_drain_between_lookup_and_restore) ... ok
+test_restored_pin_does_not_block_the_same_forwards_capture (test_dftail_ab_cpu.Eviction.test_restored_pin_does_not_block_the_same_forwards_capture) ... ok
+test_superseded_reservation_releases_its_pin (test_dftail_ab_cpu.Eviction.test_superseded_reservation_releases_its_pin) ... ok
+test_zero_prefix_releases_the_pin (test_dftail_ab_cpu.Eviction.test_zero_prefix_releases_the_pin) ... ok
+test_floor_matches_the_tail_for_unaligned_lengths (test_dftail_ab_cpu.Exact.test_floor_matches_the_tail_for_unaligned_lengths) ... ok
+test_snapshot_slot_holds_one_page_more (test_dftail_ab_cpu.Exact.test_snapshot_slot_holds_one_page_more) ... ok
+test_hierarchical_storage_keeps_the_tail (test_dftail_ab_cpu.Excluded.test_hierarchical_storage_keeps_the_tail) ... ok
+test_host_hit_drops (test_dftail_ab_cpu.Excluded.test_host_hit_drops) ... ok
+test_logprob_request_keeps_the_tail (test_dftail_ab_cpu.Excluded.test_logprob_request_keeps_the_tail) ... ok
+test_multi_rank_keeps_the_tail (test_dftail_ab_cpu.Excluded.test_multi_rank_keeps_the_tail) ... ok
+test_other_tree_types_keep_the_tail (test_dftail_ab_cpu.Excluded.test_other_tree_types_keep_the_tail) ... ok
+test_tail_applies_and_b_fills_below (test_dftail_ab_cpu.OffIsV293.test_tail_applies_and_b_fills_below) ... ok
+test_versions_and_epoch_are_the_v293_ones (test_dftail_ab_cpu.OffIsV293.test_versions_and_epoch_are_the_v293_ones) ... ok
+test_changed_during_lookup_keeps_the_hit_and_drops (test_dftail_ab_cpu.Stale.test_changed_during_lookup_keeps_the_hit_and_drops) ... ok
+test_check_exception_drops (test_dftail_ab_cpu.Stale.test_check_exception_drops) ... ok
+test_claim_exception_falls_back_to_find (test_dftail_ab_cpu.Stale.test_claim_exception_falls_back_to_find) ... ok
+test_endpoint_above_reservation_drops (test_dftail_ab_cpu.Stale.test_endpoint_above_reservation_drops) ... ok
+test_flushed_before_restore (test_dftail_ab_cpu.Stale.test_flushed_before_restore) ... ok
+test_generation_change_before_restore (test_dftail_ab_cpu.Stale.test_generation_change_before_restore) ... ok
+test_replaced_slot_with_same_prefix_is_not_the_reservation (test_dftail_ab_cpu.Stale.test_replaced_slot_with_same_prefix_is_not_the_reservation) ... ok
+test_install_arms_only_with_tail_and_snapshots (test_dftail_ab_cpu.Switch.test_install_arms_only_with_tail_and_snapshots) ... ok
+test_install_refuses_a_bad_value (test_dftail_ab_cpu.Switch.test_install_refuses_a_bad_value) ... ok
+test_needs_both_tail_and_snapshots (test_dftail_ab_cpu.Switch.test_needs_both_tail_and_snapshots) ... ok
+test_off_is_the_v293_patch (test_dftail_ab_cpu.Switch.test_off_is_the_v293_patch) ... ok
+test_parse (test_dftail_ab_cpu.Switch.test_parse) ... ok
+test_above_max_input_is_stock (test_dftail_ab_cpu.Uncovered.test_above_max_input_is_stock) ... ok
+test_changed_token_misses (test_dftail_ab_cpu.Uncovered.test_changed_token_misses) ... ok
+test_lookup_without_tree_keeps_state (test_dftail_ab_cpu.Uncovered.test_lookup_without_tree_keeps_state) ... ok
+test_no_snapshot (test_dftail_ab_cpu.Uncovered.test_no_snapshot) ... ok
+test_prefix_snapshot_above_the_tail_bound_defers (test_dftail_ab_cpu.Uncovered.test_prefix_snapshot_above_the_tail_bound_defers) ... ok
+test_salt_isolates (test_dftail_ab_cpu.Uncovered.test_salt_isolates) ... ok
+test_snapshot_ends_at_or_below_the_tail_bound (test_dftail_ab_cpu.Uncovered.test_snapshot_ends_at_or_below_the_tail_bound) ... ok
+test_window_not_covered (test_dftail_ab_cpu.Uncovered.test_window_not_covered) ... ok
+test_builds (test_dftail_b_cpu.BuildStore.test_builds) ... ok
+test_refusals (test_dftail_b_cpu.BuildStore.test_refusals) ... ok
+test_charge_adds_the_pool_to_the_ring (test_dftail_b_cpu.ChargeAndUpdates.test_charge_adds_the_pool_to_the_ring) ... ok
+test_patch_config_and_updater_once (test_dftail_b_cpu.ChargeAndUpdates.test_patch_config_and_updater_once) ... ok
+test_uncharged_pool_is_refused (test_dftail_b_cpu.ChargeAndUpdates.test_uncharged_pool_is_refused) ... ok
+test_weight_update_clears_every_store (test_dftail_b_cpu.ChargeAndUpdates.test_weight_update_clears_every_store) ... ok
+test_pending_cleared_then_drained (test_dftail_b_cpu.ForwardWrapper.test_pending_cleared_then_drained) ... ok
+test_different_prefix_misses (test_dftail_b_cpu.IndexRules.test_different_prefix_misses) ... ok
+test_end_below_hit_misses (test_dftail_b_cpu.IndexRules.test_end_below_hit_misses) ... ok
+test_end_beyond_request_misses (test_dftail_b_cpu.IndexRules.test_end_beyond_request_misses) ... ok
+test_hit_and_lo (test_dftail_b_cpu.IndexRules.test_hit_and_lo) ... ok
+test_prefers_most_context (test_dftail_b_cpu.IndexRules.test_prefers_most_context) ... ok
+test_refresh_lru_and_versions (test_dftail_b_cpu.IndexRules.test_refresh_lru_and_versions) ... ok
+test_salt_and_extra_isolate (test_dftail_b_cpu.IndexRules.test_salt_and_extra_isolate) ... ok
+test_too_little_to_restore (test_dftail_b_cpu.IndexRules.test_too_little_to_restore) ... ok
+test_window_after_the_extend (test_dftail_b_cpu.IndexRules.test_window_after_the_extend) ... ok
+test_bad_slots_refuse (test_dftail_b_cpu.Patching.test_bad_slots_refuse) ... ok
+test_install_arms_b_alone (test_dftail_b_cpu.Patching.test_install_arms_b_alone) ... ok
+test_install_both_checks_both_parts (test_dftail_b_cpu.Patching.test_install_both_checks_both_parts) ... ok
+test_patch_ring_and_worker_once (test_dftail_b_cpu.Patching.test_patch_ring_and_worker_once) ... ok
+test_pinned_files (test_dftail_b_cpu.PinsB.test_pinned_files) ... ok
+test_pinned_names (test_dftail_b_cpu.PinsB.test_pinned_names) ... ok
+test_capture_clamps_to_floor (test_dftail_b_cpu.RestoreCapture.test_capture_clamps_to_floor)
+a starved request (stock floor at its hit) captures only the rows its ring holds ... ok
+test_capture_needs_a_complete_prompt (test_dftail_b_cpu.RestoreCapture.test_capture_needs_a_complete_prompt) ... ok
+test_capture_skipped_on_generation_change (test_dftail_b_cpu.RestoreCapture.test_capture_skipped_on_generation_change) ... ok
+test_chain_across_turns (test_dftail_b_cpu.RestoreCapture.test_chain_across_turns) ... ok
+test_embed_overrides_not_captured (test_dftail_b_cpu.RestoreCapture.test_embed_overrides_not_captured) ... ok
+test_extra_step_cannot_alias_the_snapshot (test_dftail_b_cpu.RestoreCapture.test_extra_step_cannot_alias_the_snapshot)
+overlap scheduling: a finished request may run one more step; its rows (<= block + 1 positions past E) ... ok
+test_failure_goes_inert (test_dftail_b_cpu.RestoreCapture.test_failure_goes_inert) ... ok
+test_flush_clears (test_dftail_b_cpu.RestoreCapture.test_flush_clears) ... ok
+test_later_chunk_never_restores (test_dftail_b_cpu.RestoreCapture.test_later_chunk_never_restores) ... ok
+test_mixed_batch_decode_rows_not_captured (test_dftail_b_cpu.RestoreCapture.test_mixed_batch_decode_rows_not_captured) ... ok
+test_restore_failure_keeps_stock_floors (test_dftail_b_cpu.RestoreCapture.test_restore_failure_keeps_stock_floors) ... ok
+test_restore_locs_match_the_published_floor (test_dftail_b_cpu.RestoreCapture.test_restore_locs_match_the_published_floor) ... ok
+test_salted_request_does_not_restore (test_dftail_b_cpu.RestoreCapture.test_salted_request_does_not_restore) ... ok
+test_short_prompt_not_captured (test_dftail_b_cpu.RestoreCapture.test_short_prompt_not_captured) ... ok
+test_turn_two_sees_turn_one_window (test_dftail_b_cpu.RestoreCapture.test_turn_two_sees_turn_one_window) ... ok
+test_unknown_floor_not_captured (test_dftail_b_cpu.RestoreCapture.test_unknown_floor_not_captured) ... ok
+test_parse (test_dftail_b_cpu.Slots.test_parse) ... ok
+test_above_gate_is_stock (test_dftail_cpu.Bound.test_above_gate_is_stock) ... ok
+test_bound_inside_gate (test_dftail_cpu.Bound.test_bound_inside_gate) ... ok
+test_dllm_untouched (test_dftail_cpu.Bound.test_dllm_untouched) ... ok
+test_gate_override (test_dftail_cpu.Bound.test_gate_override) ... ok
+test_gate_zero_never_bounds (test_dftail_cpu.Bound.test_gate_zero_never_bounds) ... ok
+test_missing_target (test_dftail_cpu.Bound.test_missing_target) ... ok
+test_never_raises_the_stock_bound (test_dftail_cpu.Bound.test_never_raises_the_stock_bound) ... ok
+test_patch_once (test_dftail_cpu.Bound.test_patch_once) ... ok
+test_streaming_session_is_stock (test_dftail_cpu.Bound.test_streaming_session_is_stock) ... ok
+test_tail_zero_is_stock (test_dftail_cpu.Bound.test_tail_zero_is_stock) ... ok
+test_armed_default_gate (test_dftail_cpu.Install.test_armed_default_gate) ... ok
+test_armed_gate_override (test_dftail_cpu.Install.test_armed_gate_override) ... ok
+test_bad_gate (test_dftail_cpu.Install.test_bad_gate) ... ok
+test_install_once (test_dftail_cpu.Install.test_install_once) ... ok
+test_off_installs_nothing (test_dftail_cpu.Install.test_off_installs_nothing) ... ok
+test_off_skips_the_pin (test_dftail_cpu.Install.test_off_skips_the_pin) ... ok
+test_pin_mismatch_refuses (test_dftail_cpu.Install.test_pin_mismatch_refuses) ... ok
+test_refuses_after_import (test_dftail_cpu.Install.test_refuses_after_import) ... ok
+test_installed_sglang_matches (test_dftail_cpu.PinnedImage.test_installed_sglang_matches) ... ok
+test_dflash_string_and_enum (test_dftail_cpu.Scope.test_dflash_string_and_enum) ... ok
+test_other_algorithms_inert (test_dftail_cpu.Scope.test_other_algorithms_inert) ... ok
+test_resolved_once (test_dftail_cpu.Scope.test_resolved_once) ... ok
+test_scope_not_consulted_when_nothing_to_cap (test_dftail_cpu.Scope.test_scope_not_consulted_when_nothing_to_cap) ... ok
+test_unreadable_context_is_stock_and_retried (test_dftail_cpu.Scope.test_unreadable_context_is_stock_and_retried) ... ok
+test_changed_body_refuses (test_dftail_cpu.Sources.test_changed_body_refuses) ... ok
+test_changed_caller_refuses (test_dftail_cpu.Sources.test_changed_caller_refuses) ... ok
+test_match (test_dftail_cpu.Sources.test_match) ... ok
+test_missing_file (test_dftail_cpu.Sources.test_missing_file) ... ok
+test_missing_or_duplicate (test_dftail_cpu.Sources.test_missing_or_duplicate) ... ok
+test_pinned_names (test_dftail_cpu.Sources.test_pinned_names) ... ok
+test_invalid (test_dftail_cpu.Switch.test_invalid) ... ok
+test_max_input (test_dftail_cpu.Switch.test_max_input) ... ok
+test_off (test_dftail_cpu.Switch.test_off) ... ok
+test_values (test_dftail_cpu.Switch.test_values) ... ok
+
+----------------------------------------------------------------------
+Ran 115 tests in 0.199s
+
+OK
+SUITE tests/draftbytes
+test_end_to_end_stubs (test_draftbytes.DwinTests.test_end_to_end_stubs) ... ok
+test_off_leaves_backend_stock (test_draftbytes.DwinTests.test_off_leaves_backend_stock) ... ok
+test_options (test_draftbytes.DwinTests.test_options) ... ok
+test_stacks_with_tau (test_draftbytes.DwinTests.test_stacks_with_tau) ... ok
+test_window_table_matches_reference (test_draftbytes.DwinTests.test_window_table_matches_reference) ... ok
+test_bf16_pack_matches_addmm (test_draftbytes.Fp8NumericsTests.test_bf16_pack_matches_addmm) ... ok
+test_dequant_roundtrip_bound (test_draftbytes.Fp8NumericsTests.test_dequant_roundtrip_bound) ... ok
+test_group32 (test_draftbytes.Fp8NumericsTests.test_group32) ... ok
+test_mx (test_draftbytes.Fp8NumericsTests.test_mx) ... ok
+test_row (test_draftbytes.Fp8NumericsTests.test_row) ... ok
+test_zero_rows (test_draftbytes.Fp8NumericsTests.test_zero_rows) ... ok
+test_empty_is_off (test_draftbytes.OptionTests.test_empty_is_off) ... ok
+test_errors (test_draftbytes.OptionTests.test_errors) ... ok
+test_full_list (test_draftbytes.OptionTests.test_full_list) ... ok
+test_draftmx8 (test_draftbytes.PatchTests.test_draftmx8) ... ok
+test_fold8_close_to_stock (test_draftbytes.PatchTests.test_fold8_close_to_stock) ... ok
+test_foldk_equals_stock (test_draftbytes.PatchTests.test_foldk_equals_stock) ... ok
+test_gemv_cpu_falls_back_to_stock (test_draftbytes.PatchTests.test_gemv_cpu_falls_back_to_stock) ... ok
+test_head8 (test_draftbytes.PatchTests.test_head8) ... ok
+test_hotvocab_full_set_is_bit_identical (test_draftbytes.PatchTests.test_hotvocab_full_set_is_bit_identical) ... ok
+test_hotvocab_sampled_rows (test_draftbytes.PatchTests.test_hotvocab_sampled_rows) ... ok
+test_hotvocab_stacked (test_draftbytes.PatchTests.test_hotvocab_stacked) ... ok
+test_hotvocab_subset (test_draftbytes.PatchTests.test_hotvocab_subset) ... ok
+test_missing_target_fails_loudly (test_draftbytes.PatchTests.test_missing_target_fails_loudly) ... ok
+test_noop_when_unset (test_draftbytes.PatchTests.test_noop_when_unset) ... ok
+test_rnnhoist (test_draftbytes.PatchTests.test_rnnhoist) ... ok
+test_sitecustomize_exits_on_bad_option (test_draftbytes.PatchTests.test_sitecustomize_exits_on_bad_option) ... ok
+test_sitecustomize_noop (test_draftbytes.PatchTests.test_sitecustomize_noop) ... ok
+test_output_is_target (test_draftbytes.RestrictedProposalExactness.test_output_is_target) ... ok
+test_option (test_hotbase.HotBase.test_option) ... ok
+test_window (test_hotbase.HotBase.test_window) ... ok
+test_mismatched_q_is_biased (test_tau.TauLawTest.test_mismatched_q_is_biased) ... negative control: max abs error 2.12e-01
+ok
+test_tau_with_matching_q_is_exact (test_tau.TauLawTest.test_tau_with_matching_q_is_exact) ... tau 0.7: max abs error 5.19e-04
+tau 0.5: max abs error 7.63e-04
+tau 1.3: max abs error 5.34e-04
+ok
+test_errors (test_tau.TauOptionTests.test_errors) ... ok
+test_token_and_env (test_tau.TauOptionTests.test_token_and_env) ... ok
+test_env_form_and_stack_with_hotvocab_hook (test_tau.TauPatchTests.test_env_form_and_stack_with_hotvocab_hook) ... ok
+test_off_is_stock (test_tau.TauPatchTests.test_off_is_stock) ... ok
+test_resolve_scaled_consistently (test_tau.TauPatchTests.test_resolve_scaled_consistently) ... ok
+test_sampling_accept_graph_refused (test_tau.TauPatchTests.test_sampling_accept_graph_refused) ... ok
+test_rows (test_wide8.RowModes.test_rows) ... skipped 'triton not importable on CPU: ModuleNotFoundError("No module named \'triton.language\'; \'triton\' is not a package")'
+test_env_tunables (test_wide8.Wide8Options.test_env_tunables) ... ok
+test_ops_wiring (test_wide8.Wide8Options.test_ops_wiring) ... ok
+test_parse (test_wide8.Wide8Options.test_parse) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 47.057s
+
+OK (skipped=1)
+SUITE tests/gate
+test_gate_off_stays_off (test_gate_switch.GateSwitch.test_gate_off_stays_off) ... ok
+test_gate_on_without_logging (test_gate_switch.GateSwitch.test_gate_on_without_logging) ... ok
+test_logging_turns_gate_off_with_a_line (test_gate_switch.GateSwitch.test_logging_turns_gate_off_with_a_line) ... ok
+test_unparsable_level_is_off_like_sglang (test_gate_switch.GateSwitch.test_unparsable_level_is_off_like_sglang) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.262s
+
+OK
+SUITE tests/kv12s
+test_dspark_settles_physical_windows_after_draft_commit (test_hooks.HookTests.test_dspark_settles_physical_windows_after_draft_commit) ... ok
+test_overlap_settlement_recycles_only_after_stock_fence (test_hooks.HookTests.test_overlap_settlement_recycles_only_after_stock_fence) ... ok
+test_prepared_free_list_branch_recycles_external_ownership (test_hooks.HookTests.test_prepared_free_list_branch_recycles_external_ownership) ... ok
+test_restore_preflights_every_visit_before_other_bands (test_hooks.HookTests.test_restore_preflights_every_visit_before_other_bands) ... ok
+test_scheduler_retraction_releases_and_reprefills_without_host_backup (test_hooks.HookTests.test_scheduler_retraction_releases_and_reprefills_without_host_backup) ... skipped 'set INKLING_ATTN_SGLANG_ROOT to the SGLang package source'
+test_shared_draft_is_priced_and_bound_to_its_own_lane (test_hooks.HookTests.test_shared_draft_is_priced_and_bound_to_its_own_lane) ... ok
+test_snapshot_dispatch_preserves_other_bands_and_remaps_global_rows (test_hooks.HookTests.test_snapshot_dispatch_preserves_other_bands_and_remaps_global_rows) ... ok
+test_startup_allows_dspark_and_rejects_external_readers (test_hooks.HookTests.test_startup_allows_dspark_and_rejects_external_readers) ... ok
+test_stock_fa4_gets_original_split_bias_and_output_arguments (test_hooks.HookTests.test_stock_fa4_gets_original_split_bias_and_output_arguments) ... ok
+test_compact_verify_guard_reads_sglangs_boolean (test_pressure.CountTests.test_compact_verify_guard_reads_sglangs_boolean) ... ok
+test_image_input_is_accepted (test_pressure.CountTests.test_image_input_is_accepted) ... ok
+test_side_counts_refuse_negative_and_absurd_values (test_pressure.CountTests.test_side_counts_refuse_negative_and_absurd_values) ... ok
+test_a_loss_aborts_every_request_holding_rows_without_a_commit_or_insert (test_pressure.GuardTests.test_a_loss_aborts_every_request_holding_rows_without_a_commit_or_insert) ... inkling_kv12s: side KV slots exhausted; 1 row loss(es) since the last check; aborting all 3 request(s) in flight: ['a', 'b', 'c']
+inkling_kv12s: side KV slots exhausted; 1 row loss(es) since the last check; aborting all 3 request(s) in flight: ['a', 'b', 'c']
+ok
+test_chunk_with_lost_rows_is_aborted_before_its_stash (test_pressure.GuardTests.test_chunk_with_lost_rows_is_aborted_before_its_stash) ... inkling_kv12s: side KV slots exhausted; 1 row loss(es) since the last check; aborting all 2 request(s) in flight: ['other', 'chunk']
+ok
+test_default_pools_leave_the_schedule_alone (test_pressure.GuardTests.test_default_pools_leave_the_schedule_alone) ... ok
+test_no_chunk_means_no_wait_before_scheduling (test_pressure.GuardTests.test_no_chunk_means_no_wait_before_scheduling) ... ok
+test_pressure_evicts_prefix_pages_then_defers_and_retracts (test_pressure.GuardTests.test_pressure_evicts_prefix_pages_then_defers_and_retracts) ... inkling_kv12s: side-slot pressure: 1 sealable pages for 3 running requests and one prefill chunk (7); evicting prefix-cache pages, deferring prefill and retracting
+ok
+test_probe_attaches_to_the_outermost_forward_only (test_pressure.GuardTests.test_probe_attaches_to_the_outermost_forward_only) ... ok
+test_usage_counts_the_worst_case_sealable_pages (test_pressure.GuardTests.test_usage_counts_the_worst_case_sealable_pages) ... ok
+test_scheduler_hooks_consult_the_guard (test_pressure.RegistrationTests.test_scheduler_hooks_consult_the_guard) ... ok
+test_geometry_is_checked (test_settle_lanes.LaneGroupTests.test_geometry_is_checked) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_mixed_or_uneven_visits_are_not_grouped (test_settle_lanes.LaneGroupTests.test_mixed_or_uneven_visits_are_not_grouped) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_one_visit (test_settle_lanes.LaneGroupTests.test_one_visit) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_plain_values (test_settle_lanes.LaneGroupTests.test_plain_values) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_spills_and_arena_exhaustion (test_settle_lanes.LaneGroupTests.test_spills_and_arena_exhaustion) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_batch_mode_falls_back_to_shared_candidates (test_settle_lanes.SettleHookTests.test_batch_mode_falls_back_to_shared_candidates) ... ok
+test_batch_mode_settles_through_one_group_built_once (test_settle_lanes.SettleHookTests.test_batch_mode_settles_through_one_group_built_once) ... ok
+test_dspark_keeps_the_shared_candidates (test_settle_lanes.SettleHookTests.test_dspark_keeps_the_shared_candidates) ... ok
+test_lanes_without_candidates_settle_on_their_own (test_settle_lanes.SettleHookTests.test_lanes_without_candidates_settle_on_their_own) ... ok
+test_layer_mode_is_the_per_visit_settle (test_settle_lanes.SettleHookTests.test_layer_mode_is_the_per_visit_settle) ... ok
+test_shared_mode_builds_the_candidates_once (test_settle_lanes.SettleHookTests.test_shared_mode_builds_the_candidates_once) ... ok
+test_switch_values (test_settle_lanes.SettleHookTests.test_switch_values) ... ok
+test_unset_default_is_shared (test_settle_lanes.SettleHookTests.test_unset_default_is_shared) ... ok
+test_more_requests_than_the_sizing_charged_are_refused (test_static.BuildTests.test_more_requests_than_the_sizing_charged_are_refused) ... ok
+test_target_full_sub_pool_is_packed_and_the_draft_stays_stock (test_static.BuildTests.test_target_full_sub_pool_is_packed_and_the_draft_stays_stock) ... ok
+test_the_full_allocator_is_tagged_with_the_packed_view (test_static.BuildTests.test_the_full_allocator_is_tagged_with_the_packed_view) ... ok
+test_view_lookup_covers_both_bindings (test_static.BuildTests.test_view_lookup_covers_both_bindings) ... ok
+test_fits_matches_the_eager_gather_and_overflow_gathers_nothing (test_static.CapturedScratchTests.test_fits_matches_the_eager_gather_and_overflow_gathers_nothing) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_a_dflash_draft_ring_keeps_stock_pricing (test_static.DFlashTests.test_a_dflash_draft_ring_keeps_stock_pricing) ... ok
+test_dflash_is_accepted_only_on_static_pools (test_static.DFlashTests.test_dflash_is_accepted_only_on_static_pools) ... ok
+test_dflash_verify_is_settled_and_extends_are_not (test_static.DFlashTests.test_dflash_verify_is_settled_and_extends_are_not) ... ok
+test_full_page_frees_release_the_packed_pages (test_static.ReleaseTests.test_full_page_frees_release_the_packed_pages) ... ok
+test_an_unbounded_request_count_is_refused (test_static.SizingTests.test_an_unbounded_request_count_is_refused) ... ok
+test_an_unexpected_draft_pool_is_refused (test_static.SizingTests.test_an_unexpected_draft_pool_is_refused) ... ok
+test_draft_window_lanes_are_priced_per_window_token (test_static.SizingTests.test_draft_window_lanes_are_priced_per_window_token) ... ok
+test_target_cell_is_the_packed_envelope_and_fixed_bytes_come_first (test_static.SizingTests.test_target_cell_is_the_packed_envelope_and_fixed_bytes_come_first) ... ok
+test_writes_reads_and_release (test_static.StaticPoolTests.test_writes_reads_and_release) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+test_all_65536_patterns_in_both_paths (test_storage.StorageTests.test_all_65536_patterns_in_both_paths) ... ok
+test_bounded_snapshot_rows_restore_to_new_physical_ids (test_storage.StorageTests.test_bounded_snapshot_rows_restore_to_new_physical_ids) ... ok
+test_escape_capacity_boundary_and_exhaustion (test_storage.StorageTests.test_escape_capacity_boundary_and_exhaustion) ... ok
+test_layout_price (test_storage.StorageTests.test_layout_price) ... ok
+test_move_and_rollback_preserve_external_ownership (test_storage.StorageTests.test_move_and_rollback_preserve_external_ownership) ... ok
+test_open_page_verify_rejection_commit_and_reuse (test_storage.StorageTests.test_open_page_verify_rejection_commit_and_reuse) ... ok
+test_reader_metadata_bounds (test_storage.StorageTests.test_reader_metadata_bounds) ... ok
+test_reference_attention_equality (test_storage.StorageTests.test_reference_attention_equality) ... ok
+test_second_batch_overflow_is_atomic_and_retryable (test_storage.StorageTests.test_second_batch_overflow_is_atomic_and_retryable) ... ok
+test_shared_envelope_has_independent_visit_flags_and_planes (test_storage.StorageTests.test_shared_envelope_has_independent_visit_flags_and_planes) ... ok
+test_staging_capacity_failure_leaves_packet_unpublished (test_storage.StorageTests.test_staging_capacity_failure_leaves_packet_unpublished) ... ok
+test_stale_descriptors_do_not_read_reassigned_slots (test_storage.StorageTests.test_stale_descriptors_do_not_read_reassigned_slots) ... ok
+test_triton_loader_if_interpreter_is_available (test_storage.StorageTests.test_triton_loader_if_interpreter_is_available) ... skipped 'requires Triton and TRITON_INTERPRET=1'
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.455s
+
+OK (skipped=9)
+SUITE tests/mm
+test_check_sums_the_request_from_headers (test_mm.Bound.test_check_sums_the_request_from_headers) ... ok
+test_env (test_mm.Bound.test_env) ... ok
+test_patch_refuses_another_processor (test_mm.Bound.test_patch_refuses_another_processor) ... ok
+test_patch_refuses_before_decoding (test_mm.Bound.test_patch_refuses_before_decoding) ... ok
+test_token_count_matches_the_processor (test_mm.Bound.test_token_count_matches_the_processor) ... ok
+test_budget_waits_and_wakes (test_mm.InFlight.test_budget_waits_and_wakes) ... ok
+test_processor_and_tokenizer_hooks (test_mm.InFlight.test_processor_and_tokenizer_hooks) ... ok
+test_bound_is_normalized (test_mm.Launcher.test_bound_is_normalized) ... ok
+test_default_is_text_only (test_mm.Launcher.test_default_is_text_only) ... ok
+test_images_with_the_bound_and_margin (test_mm.Launcher.test_images_with_the_bound_and_margin) ... ok
+test_refuses_the_raw_flags (test_mm.Launcher.test_refuses_the_raw_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.353s
+
+OK
+SUITE tests/noexp
+test_paths (test_noexp.FusedMask.test_paths) ... ok
+test_inactive_cases (test_noexp.Routing.test_inactive_cases) ... ok
+test_live_mask (test_noexp.Routing.test_live_mask) ... ok
+test_patch_passthrough (test_noexp.Routing.test_patch_passthrough) ... ok
+test_route_call (test_noexp.Routing.test_route_call) ... ok
+test_needs_vcap_remap (test_noexp.Switch.test_needs_vcap_remap) ... [inkling_noexp] inactive: INKLING_VERIFY_CAP or its dead-row remap is off, so there are no dead verify rows
+[inkling_noexp] inactive: INKLING_VERIFY_CAP or its dead-row remap is off, so there are no dead verify rows
+[inkling_noexp] inactive: INKLING_VERIFY_CAP or its dead-row remap is off, so there are no dead verify rows
+[inkling_noexp] inactive: INKLING_VERIFY_CAP or its dead-row remap is off, so there are no dead verify rows
+[inkling_noexp] inactive: INKLING_VERIFY_CAP or its dead-row remap is off, so there are no dead verify rows
+[inkling_noexp] inactive: INKLING_VERIFY_CAP or its dead-row remap is off, so there are no dead verify rows
+ok
+test_off (test_noexp.Switch.test_off) ... ok
+test_sources (test_noexp.Switch.test_sources) ... /tmp/rc299-tests/overlay/tests/noexp/test_noexp.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0xwygl0z/srt/models/inkling_common/inkling2_moe.py' mode='w' encoding='utf-8'>
+  open(p, "w").write("\n".join(ne._NEEDLES))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/inkling_noexp/__init__.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0xwygl0z/srt/models/inkling_common/inkling2_moe.py' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/tests/noexp/test_noexp.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0xwygl0z/srt/models/inkling_common/inkling2_moe.py' mode='w' encoding='utf-8'>
+  open(p, "w").write("\n".join(ne._NEEDLES[:-1]))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.020s
+
+OK
+SUITE tests/padx
+test_enabled (test_padx.Switch.test_enabled) ... ok
+test_route_mask (test_padx.Wiring.test_route_mask) ... ok
+test_runner (test_padx.Wiring.test_runner) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+SUITE tests/pcopy
+test_directed_expectations (test_pcopy_cpu.Fixtures.test_directed_expectations) ... ok
+test_cutoff_inside_and_after_a_forced_run (test_pcopy_cpu.Law.test_cutoff_inside_and_after_a_forced_run) ... ok
+test_forced_prefix_full_width (test_pcopy_cpu.Law.test_forced_prefix_full_width) ... ok
+test_forced_sometimes (test_pcopy_cpu.Law.test_forced_sometimes) ... ok
+test_negative_control_detects_a_wrong_q (test_pcopy_cpu.Law.test_negative_control_detects_a_wrong_q) ... ok
+test_no_copy_is_the_target (test_pcopy_cpu.Law.test_no_copy_is_the_target) ... ok
+test_p_of_the_copy_zero_and_one (test_pcopy_cpu.Law.test_p_of_the_copy_zero_and_one) ... ok
+test_padded_vocab_and_tiny_residuals (test_pcopy_cpu.Law.test_padded_vocab_and_tiny_residuals) ... ok
+test_against_the_replay_rule (test_pcopy_cpu.Matcher.test_against_the_replay_rule) ... ok
+test_invalid_rows_and_short_context (test_pcopy_cpu.Matcher.test_invalid_rows_and_short_context) ... ok
+test_newer_short_match_blocks_older_long_one (test_pcopy_cpu.Matcher.test_newer_short_match_blocks_older_long_one) ... ok
+test_tokens_and_sample (test_pcopy_cpu.Override.test_tokens_and_sample) ... ok
+test_block_past_capacity (test_pcopy_hooks_cpu.History.test_block_past_capacity) ... ok
+test_capacity_and_bad_slots (test_pcopy_hooks_cpu.History.test_capacity_and_bad_slots) ... ok
+test_coverage_and_block_writes (test_pcopy_hooks_cpu.History.test_coverage_and_block_writes) ... ok
+test_empty_rewind (test_pcopy_hooks_cpu.History.test_empty_rewind) ... ok
+test_negative_anchor_and_distinct_sinks (test_pcopy_hooks_cpu.History.test_negative_anchor_and_distinct_sinks) ... ok
+test_seed_fresh_chunk_gap_rewind (test_pcopy_hooks_cpu.History.test_seed_fresh_chunk_gap_rewind) ... ok
+test_env (test_pcopy_hooks_cpu.Install.test_env) ... ok
+test_install_registers_hooks (test_pcopy_hooks_cpu.Install.test_install_registers_hooks) ... ok
+test_min_ctx_env (test_pcopy_hooks_cpu.Install.test_min_ctx_env) ... ok
+test_outermost_over_the_verify_cap (test_pcopy_hooks_cpu.Install.test_outermost_over_the_verify_cap)
+sitecustomize installs the verify cap first: its _plan_verify wrapper is applied first, pcopy's around it, ... ok
+test_patch_worker_once (test_pcopy_hooks_cpu.Install.test_patch_worker_once) ... ok
+test_pins_list (test_pcopy_hooks_cpu.Install.test_pins_list) ... ok
+test_rsfix_gate_reads_parts_and_targets (test_pcopy_hooks_cpu.Install.test_rsfix_gate_reads_parts_and_targets)
+the serving rsfix STATE: parts are part names, applied are target modules ... ok
+test_bypasses_still_write_history (test_pcopy_hooks_cpu.Step.test_bypasses_still_write_history) ... ok
+test_estimator_mask (test_pcopy_hooks_cpu.Step.test_estimator_mask) ... ok
+test_failure_after_the_copy_raises (test_pcopy_hooks_cpu.Step.test_failure_after_the_copy_raises) ... ok
+test_failure_before_override_is_stock (test_pcopy_hooks_cpu.Step.test_failure_before_override_is_stock) ... ok
+test_failure_preparing_the_sample_is_stock (test_pcopy_hooks_cpu.Step.test_failure_preparing_the_sample_is_stock) ... ok
+test_forced_copy_from_the_prompt (test_pcopy_hooks_cpu.Step.test_forced_copy_from_the_prompt) ... ok
+test_gate_after_a_forced_step_on_the_same_worker (test_pcopy_hooks_cpu.Step.test_gate_after_a_forced_step_on_the_same_worker) ... ok
+test_gate_at_min_ctx_copies (test_pcopy_hooks_cpu.Step.test_gate_at_min_ctx_copies) ... ok
+test_gate_below_min_ctx_is_stock (test_pcopy_hooks_cpu.Step.test_gate_below_min_ctx_is_stock) ... ok
+test_gate_mixed_batch (test_pcopy_hooks_cpu.Step.test_gate_mixed_batch) ... ok
+test_multi_step_bookkeeping (test_pcopy_hooks_cpu.Step.test_multi_step_bookkeeping) ... ok
+test_padding_id_stops_the_copy (test_pcopy_hooks_cpu.Step.test_padding_id_stops_the_copy) ... ok
+test_sampled_rows_get_point_masses (test_pcopy_hooks_cpu.Step.test_sampled_rows_get_point_masses) ... ok
+test_short_match_not_forced (test_pcopy_hooks_cpu.Step.test_short_match_not_forced) ... ok
+test_streaming_and_stale_generation_not_forced (test_pcopy_hooks_cpu.Step.test_streaming_and_stale_generation_not_forced) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.077s
+
+OK
+SUITE tests/phoist
+test_bank_patch (test_phoist.Mapping.test_bank_patch) ... ok
+test_fallthrough (test_phoist.Mapping.test_fallthrough) ... ok
+test_interleaved_banks (test_phoist.Mapping.test_interleaved_banks) ... ERROR
+test_locate (test_phoist.Mapping.test_locate) ... ok
+test_option_a_gating (test_phoist.Mapping.test_option_a_gating) ... ok
+test_prepare_once_per_bank_and_reuse (test_phoist.Mapping.test_prepare_once_per_bank_and_reuse) ... ERROR
+test_reload_in_place (test_phoist.Mapping.test_reload_in_place) ... ok
+test_self_check (test_phoist.Mapping.test_self_check) ... [inkling_phoist] self-check MISMATCH at 16 rows, core layer 0 attn: hoist disabled (pfuse runs)
+ok
+test_tolerance (test_phoist.Mapping.test_tolerance) ... ok
+test_two_models_own_packs (test_phoist.Mapping.test_two_models_own_packs) ... ERROR
+test_sources (test_phoist.Switch.test_sources) ... /tmp/rc299-tests/overlay/tests/phoist/test_phoist.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dvuyyaq/srt/models/inkling_common/inkling2_loop.py' mode='w' encoding='utf-8'>
+  open(p, "w").write("\n".join(needles))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dvuyyaq/srt/models/inkling2.py' mode='w' encoding='utf-8'>
+  open(p, "w").write("\n".join(needles))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/inkling_phoist/__init__.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dvuyyaq/srt/models/inkling_common/inkling2_loop.py' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/inkling_phoist/__init__.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dvuyyaq/srt/models/inkling2.py' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dvuyyaq/srt/models/inkling_common/inkling2_loop.py' mode='w' encoding='utf-8'>
+  open(os.path.join(d, rel), "w").write("\n".join(needles[:-1]))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_switch (test_phoist.Switch.test_switch) ... ok
+
+======================================================================
+ERROR: test_interleaved_banks (test_phoist.Mapping.test_interleaved_banks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py", line 194, in test_interleaved_banks
+    self.call(fn, m, ba, 0, "attn")
+  File "/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py", line 84, in call
+    return fn([torch.zeros(rows, ph.D)], None, torch.zeros(1, ph.D), True, bank, bank.sq[layer, r], down, None,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rc299-tests/overlay/inkling_phoist/__init__.py", line 302, in loop_mix
+    capturing = torch.cuda.is_current_stream_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/cuda/graphs.py", line 92, in is_current_stream_capturing
+    return _cuda_isCurrentStreamCapturing()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA driver version is insufficient for CUDA runtime version
+Search for `cudaErrorInsufficientDriver' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Device-side assertions were explicitly omitted for this error check; the error probably arose while initializing the DSA handlers.
+
+======================================================================
+ERROR: test_prepare_once_per_bank_and_reuse (test_phoist.Mapping.test_prepare_once_per_bank_and_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py", line 169, in test_prepare_once_per_bank_and_reuse
+    self.assertEqual(self.call(fn, m, b, li, side), "hoisted")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py", line 84, in call
+    return fn([torch.zeros(rows, ph.D)], None, torch.zeros(1, ph.D), True, bank, bank.sq[layer, r], down, None,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rc299-tests/overlay/inkling_phoist/__init__.py", line 302, in loop_mix
+    capturing = torch.cuda.is_current_stream_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/cuda/graphs.py", line 92, in is_current_stream_capturing
+    return _cuda_isCurrentStreamCapturing()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA driver version is insufficient for CUDA runtime version
+Search for `cudaErrorInsufficientDriver' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Device-side assertions were explicitly omitted for this error check; the error probably arose while initializing the DSA handlers.
+
+======================================================================
+ERROR: test_two_models_own_packs (test_phoist.Mapping.test_two_models_own_packs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py", line 180, in test_two_models_own_packs
+    self.assertEqual(self.call(fn, a, self.bank(a.loop_scaled_queries), 3, "attn"), "hoisted")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rc299-tests/overlay/tests/phoist/test_phoist.py", line 84, in call
+    return fn([torch.zeros(rows, ph.D)], None, torch.zeros(1, ph.D), True, bank, bank.sq[layer, r], down, None,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rc299-tests/overlay/inkling_phoist/__init__.py", line 302, in loop_mix
+    capturing = torch.cuda.is_current_stream_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/cuda/graphs.py", line 92, in is_current_stream_capturing
+    return _cuda_isCurrentStreamCapturing()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA driver version is insufficient for CUDA runtime version
+Search for `cudaErrorInsufficientDriver' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Device-side assertions were explicitly omitted for this error check; the error probably arose while initializing the DSA handlers.
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.026s
+
+FAILED (errors=3)
+SUITE tests/pico12
+test_apply_falls_back (test_pico12.Dense.test_apply_falls_back) ... ok
+test_apply_into (test_pico12.Dense.test_apply_into) ... ok
+test_apply_leading_dims_and_strided_rows (test_pico12.Dense.test_apply_leading_dims_and_strided_rows) ... ok
+test_apply_small_m_goes_to_pico (test_pico12.Dense.test_apply_small_m_goes_to_pico) ... ok
+test_composes_with_subclassing_overlay (test_pico12.Dense.test_composes_with_subclassing_overlay) ... ok
+test_debug_wrapper_dropped_and_shared_method_untouched (test_pico12.Dense.test_debug_wrapper_dropped_and_shared_method_untouched) ... ok
+test_not_registered (test_pico12.Dense.test_not_registered) ... ok
+test_register (test_pico12.Dense.test_register) ... ok
+test_replaced_weight_falls_back_with_one_warning (test_pico12.Dense.test_replaced_weight_falls_back_with_one_warning) ... ok
+test_prepare_draft (test_pico12.Draft.test_prepare_draft) ... ok
+test_bad_env_is_fatal_at_startup (test_pico12.EndToEnd.test_bad_env_is_fatal_at_startup) ... ok
+test_failed_prepare_is_fatal (test_pico12.EndToEnd.test_failed_prepare_is_fatal) ... ok
+test_missing_attribute_is_fatal_at_import (test_pico12.EndToEnd.test_missing_attribute_is_fatal_at_import) ... ok
+test_noop_and_no_torch_at_install (test_pico12.EndToEnd.test_noop_and_no_torch_at_install) ... ok
+test_through_sitecustomize (test_pico12.EndToEnd.test_through_sitecustomize) ... ok
+test_applies (test_pico12.Heads.test_applies) ... ok
+test_draft_head (test_pico12.Heads.test_draft_head) ... ok
+test_lm_head (test_pico12.Heads.test_lm_head) ... ok
+test_registered (test_pico12.Heads.test_registered) ... ok
+test_kernels_hook_first (test_pico12.QkvrGemvComposition.test_kernels_hook_first) ... ok
+test_pico_hook_first (test_pico12.QkvrGemvComposition.test_pico_hook_first) ... ok
+test_reload_codes_in_place (test_pico12.Reload.test_reload_codes_in_place) ... ok
+test_reload_that_needs_more_bytes_is_fatal (test_pico12.Reload.test_reload_that_needs_more_bytes_is_fatal) ... ok
+test_config (test_pico12.Settings.test_config) ... ok
+test_hook_plan (test_pico12.Settings.test_hook_plan) ... ok
+test_levers (test_pico12.Settings.test_levers) ... ok
+test_pure_helpers (test_pico12.Settings.test_pure_helpers) ... ok
+test_fake_tree_passes (test_pico12.SourceChecks.test_fake_tree_passes) ... ok
+test_missing_needle_and_file (test_pico12.SourceChecks.test_missing_needle_and_file) ... ok
+test_real_sglang_tree (test_pico12.SourceChecks.test_real_sglang_tree) ... skipped 'PICO12_SGLANG_SRC not set'
+test_shared_sources_use_the_plain_path (test_pico12.Stacked.test_shared_sources_use_the_plain_path) ... ok
+test_stacked_max_m_without_kv_pack (test_pico12.Stacked.test_stacked_max_m_without_kv_pack) ... ok
+test_stacked_paths (test_pico12.Stacked.test_stacked_paths) ... ok
+test_unpackable_kv_bounds (test_pico12.Stacked.test_unpackable_kv_bounds) ... ok
+test_stacked_off_still_plain (test_pico12.StackedOff.test_stacked_off_still_plain) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.320s
+
+OK (skipped=1)
+SUITE tests/prefill
+test_eligibility (test_prefill.BiasLayoutLogicTests.test_eligibility) ... ok
+test_image_batches_stay_eligible (test_prefill.BiasLayoutLogicTests.test_image_batches_stay_eligible) ... ok
+test_rel_forward_and_varlen (test_prefill.BiasLayoutLogicTests.test_rel_forward_and_varlen) ... ok
+test_visit_records_buffer_and_breakable (test_prefill.BiasLayoutLogicTests.test_visit_records_buffer_and_breakable) ... ok
+test_config (test_prefill.EnvTests.test_config) ... ok
+test_parse (test_prefill.EnvTests.test_parse) ... ok
+test_real_tree_if_present (test_prefill.EnvTests.test_real_tree_if_present) ... skipped 'set INKLING_PREFILL_TEST_SGLANG to an sglang package dir'
+test_source_checks (test_prefill.EnvTests.test_source_checks) ... ok
+test_routing (test_prefill.PartialBf16Tests.test_routing) ... ok
+test_install_and_patch (test_prefill.PlumbingTests.test_install_and_patch) ... FAIL
+test_noop_when_unset (test_prefill.PlumbingTests.test_noop_when_unset) ... ok
+test_sitecustomize_fatal (test_prefill.PlumbingTests.test_sitecustomize_fatal) ... ok
+test_composition (test_prefill.QkvrSplitTests.test_composition) ... ok
+test_plan (test_prefill.QkvrSplitTests.test_plan) ... ok
+test_values_and_fallbacks (test_prefill.QkvrSplitTests.test_values_and_fallbacks) ... ok
+test_gather_math_vs_stock_layout (test_prefill.ScaleLayoutTests.test_gather_math_vs_stock_layout)
+Emulate the stock per-routed-row writes and the quant_once gather with ... ok
+test_word_vs_byte (test_prefill.ScaleLayoutTests.test_word_vs_byte) ... ok
+test_reference_matches_rows (test_prefill.ShearLayoutTests.test_reference_matches_rows) ... ok
+test_simple_equals_stock_kernel (test_prefill.ShearLayoutTests.test_simple_equals_stock_kernel) ... ok
+
+======================================================================
+FAIL: test_install_and_patch (test_prefill.PlumbingTests.test_install_and_patch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rc299-tests/overlay/tests/prefill/test_prefill.py", line 570, in test_install_and_patch
+    self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+AssertionError: 1 != 0 : [inkling_prefill pid=264] enabled qkvr_split(min_m=128,out=strided) bias_layout quant_once(min_t=256) partial_bf16
+Traceback (most recent call last):
+  File "<string>", line 60, in <module>
+AssertionError
+('qkvr_split', 'bias_layout', 'quant_once', 'partial_bf16')
+['[redacted-email]_attention_v4_sm120', '[redacted-email]_common.attn', '[redacted-email]_common.inkling2_moe', '[redacted-email]2_experts_sm120']
+['sglang.srt.models.inkling_common.inkling2_attn']
+
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.551s
+
+FAILED (failures=1, skipped=1)
+SUITE tests/ptouch
+test_bad_min_env (test_ptouch_cpu.TestFailures.test_bad_min_env) ... ok
+test_orig_error_propagates_untouched (test_ptouch_cpu.TestFailures.test_orig_error_propagates_untouched) ... ok
+test_pre_read_error_runs_orig_once_and_goes_inert (test_ptouch_cpu.TestFailures.test_pre_read_error_runs_orig_once_and_goes_inert) ... ok
+test_premise_holds (test_ptouch_cpu.TestFailures.test_premise_holds) ... ok
+test_premise_mismatch_goes_inert (test_ptouch_cpu.TestFailures.test_premise_mismatch_goes_inert) ... ok
+test_shutdown_reraised_after_orig (test_ptouch_cpu.TestFailures.test_shutdown_reraised_after_orig) ... ok
+test_touch_error_keeps_result_and_goes_inert (test_ptouch_cpu.TestFailures.test_touch_error_keeps_result_and_goes_inert) ... ok
+test_no_touch_cases (test_ptouch_cpu.TestNormal.test_no_touch_cases) ... ok
+test_non_hybrid_never_touches (test_ptouch_cpu.TestNormal.test_non_hybrid_never_touches) ... ok
+test_short_prompt_and_overlong_depth (test_ptouch_cpu.TestNormal.test_short_prompt_and_overlong_depth) ... ok
+test_touch_after_final_insert (test_ptouch_cpu.TestNormal.test_touch_after_final_insert) ... ok
+test_wrap_is_idempotent (test_ptouch_cpu.TestNormal.test_wrap_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.013s
+
+OK
+SUITE tests/rehit
+test_dflash_default_and_explicit_switches (test_launch.Launcher.test_dflash_default_and_explicit_switches) ... ok
+test_dspark_keeps_rehit_inactive (test_launch.Launcher.test_dspark_keeps_rehit_inactive) ... ok
+test_invalid_or_raw_switch_is_refused (test_launch.Launcher.test_invalid_or_raw_switch_is_refused) ... ok
+test_multimodal_profile_is_retained (test_launch.Launcher.test_multimodal_profile_is_retained) ... ok
+test_overlay_off_does_not_pass_rehit (test_launch.Launcher.test_overlay_off_does_not_pass_rehit) ... ok
+test_both_depth_and_gather_are_pinned (test_rehit.TestRehit.test_both_depth_and_gather_are_pinned) ... ok
+test_effective_prefix_tail_cutoff (test_rehit.TestRehit.test_effective_prefix_tail_cutoff) ... [inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+[inkling_rehit] armed: real prompt-end-minus-128 conv checkpoint; Inkling2 loop / DFLASH / device hybrid cache / page 128 / TP1
+ok
+test_failed_import_callback_remains_armed (test_rehit.TestRehit.test_failed_import_callback_remains_armed) ... ok
+test_no_interior_page_or_offgrid_prefix (test_rehit.TestRehit.test_no_interior_page_or_offgrid_prefix) ... ok
+test_pinned_scheduler_selects_real_interior_window (test_rehit.TestRehit.test_pinned_scheduler_selects_real_interior_window) ... [inkling_rehit] first selection: prompt=8192 prefix=0 checkpoint=8064 selector=8065
+ok
+test_restores_branch_on_failure (test_rehit.TestRehit.test_restores_branch_on_failure) ... ok
+test_runtime_config_string_algorithm (test_rehit.TestRehit.test_runtime_config_string_algorithm) ... ok
+test_scope_and_existing_branch_priority (test_rehit.TestRehit.test_scope_and_existing_branch_priority) ... ok
+test_switch_and_signature_fail_closed (test_rehit.TestRehit.test_switch_and_signature_fail_closed) ... ok
+test_unaligned_and_short_prompts_keep_stock_metadata (test_rehit.TestRehit.test_unaligned_and_short_prompts_keep_stock_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.252s
+
+OK
+SUITE tests/vcap
+test_masked_block_verify_under_cap_is_exact (test_block_verify.BlockVerifyLawTest.test_masked_block_verify_under_cap_is_exact) ...
+masked gamma 3 thr 0.505: err 9.33e-04 {'rows': 626858, 'boundary': 375507, 'inside': 149256, 'l1': 54232, 'full': 47863, 'trim': 0, 'accepted': 449315}
+
+masked gamma 5 thr 0.3: err 1.15e-03 {'rows': 462089, 'boundary': 256028, 'inside': 206061, 'l1': 0, 'full': 0, 'trim': 0, 'accepted': 675191}
+ok
+test_negative_control_dead_row_leak (test_block_verify.BlockVerifyLawTest.test_negative_control_dead_row_leak) ...
+dead-row leak: err 1.17e-01 {'rows': 545936, 'boundary': 366606, 'inside': 179146, 'l1': 0, 'full': 184, 'trim': 281757, 'accepted': 525179}
+ok
+test_negative_control_lookahead_cut (test_block_verify.BlockVerifyLawTest.test_negative_control_lookahead_cut) ...
+look-ahead cut: err 1.66e-01 {'rows': 644323, 'boundary': 243502, 'inside': 87093, 'l1': 73123, 'full': 240605, 'trim': 0, 'accepted': 436795}
+ok
+test_reference_is_exact_uncapped (test_block_verify.BlockVerifyLawTest.test_reference_is_exact_uncapped) ...
+full width: err 9.60e-04 accepted/step 1.709
+ok
+test_same_acceptance_masked_and_cap_after (test_block_verify.BlockVerifyLawTest.test_same_acceptance_masked_and_cap_after)
+E[accepted] = sum_k E[p_k] over the live levels in both. ...
+accepted/step masked 0.9778 cap_after 0.9757
+ok
+test_stock_kernel_with_cap_after_is_exact_too (test_block_verify.BlockVerifyLawTest.test_stock_kernel_with_cap_after_is_exact_too)
+P(tau >= i | X_1..X_i) = p_i holds for ANY target rows past i (README), so ...
+cap after stock kernel gamma 3: err 7.37e-04 {'rows': 627171, 'boundary': 375363, 'inside': 149712, 'l1': 53820, 'full': 48276, 'trim': 330355, 'accepted': 449543}
+
+cap after stock kernel gamma 5: err 8.73e-04 {'rows': 462084, 'boundary': 255949, 'inside': 206135, 'l1': 0, 'full': 0, 'trim': 203149, 'accepted': 674668}
+ok
+test_mask_pattern (test_block_verify.MaskTest.test_mask_pattern) ... ok
+test_padding_request_l0 (test_block_verify.MaskTest.test_padding_request_l0) ... ok
+test_full_width_step_skips_mask (test_block_verify.WrapperTest.test_full_width_step_skips_mask) ... ok
+test_masks_with_block_verification (test_block_verify.WrapperTest.test_masks_with_block_verification) ... ok
+test_no_mask_without_block_verification (test_block_verify.WrapperTest.test_no_mask_without_block_verification) ... ok
+test_equals_dense_mask (test_bv_sparse.SparseMaskTest.test_equals_dense_mask) ... ok
+test_input_untouched_and_full_width_identity (test_bv_sparse.SparseMaskTest.test_input_untouched_and_full_width_identity) ... ok
+test_capped_then_uncapped_restores_identity (test_dfcap.PlanTest.test_capped_then_uncapped_restores_identity) ... ok
+test_conf_is_leading_run (test_dfcap.WidthRuleTest.test_conf_is_leading_run) ... ok
+test_bypass_refused (test_dflash_cap.CapTest.test_bypass_refused) ... ok
+test_custom_logit_processor_runs_uncapped (test_dflash_cap.CapTest.test_custom_logit_processor_runs_uncapped) ... ok
+test_fixed3_accept_contract (test_dflash_cap.CapTest.test_fixed3_accept_contract) ... ok
+test_fixed8_inert (test_dflash_cap.CapTest.test_fixed8_inert) ... ok
+test_remap_reads_only_live_experts (test_dflash_cap.CapTest.test_remap_reads_only_live_experts) ... ok
+test_runtime_equals_replay (test_dflash_cap.ModeContextPriceParityTest.test_runtime_equals_replay) ... ok
+test_replay_export_equals_runtime (test_dflash_cap.PolicyParityTest.test_replay_export_equals_runtime) ... ok
+test_armed_and_measurement_only (test_dflash_steplog.EndToEndTest.test_armed_and_measurement_only) ... ok
+test_columns_match_reference (test_dflash_steplog.EndToEndTest.test_columns_match_reference) ... ok
+test_dropped_steps (test_dflash_steplog.EndToEndTest.test_dropped_steps) ... ok
+test_lattice_and_target_fields (test_dflash_steplog.EndToEndTest.test_lattice_and_target_fields) ... ok
+test_raw_ids (test_dflash_steplog.EndToEndTest.test_raw_ids) ... ok
+test_width_unions_recomputed (test_dflash_steplog.EndToEndTest.test_width_unions_recomputed) ... ok
+test_backpressure_does_not_block (test_dflash_steplog.FailureIsolationTest.test_backpressure_does_not_block) ... [inkling-vcap] steplog: writer behind: a step was not captured (counts {'no_draft_mark': 0, 'no_accept': 0, 'over_capacity': 0, 'no_rids': 0, 'backpressure': 1})
+[inkling-vcap] steplog: closed: run=[redacted-run-id] logged=0 written=0 chunks=0 dropped={'no_draft_mark': 0, 'no_accept': 0, 'over_capacity': 0, 'no_rids': 0, 'backpressure': 1} missing_routes=0 partial_routes=0 stale_features=0 failed=None
+ok
+test_dfcheck_requires_fresh_drain (test_dflash_steplog.FailureIsolationTest.test_dfcheck_requires_fresh_drain) ... ok
+test_final_bypass_dropped_and_status (test_dflash_steplog.FailureIsolationTest.test_final_bypass_dropped_and_status) ... /tmp/rc299-tests/overlay/tests/vcap/test_dflash_steplog.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/dfsteplog-fail-mvaemm8a/tail/status-1de7fdd31009-539-180e6a4290f8.json' mode='r' encoding='utf-8'>
+  status = json.load(open(glob.glob(os.path.join(self.tmp, "tail", "status-*.json"))[0]))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_over_capacity_is_skipped (test_dflash_steplog.FailureIsolationTest.test_over_capacity_is_skipped) ... ok
+test_partial_journal_invalidates_step (test_dflash_steplog.FailureIsolationTest.test_partial_journal_invalidates_step) ... [inkling-vcap] steplog: step 1: a journaled visit has unwritten rows; the step is marked visits = 0
+[inkling-vcap] steplog: no valid target route journal for step 2 (cursor 48, bs 3 vs 2); its unions are marked missing
+[inkling-vcap] steplog: closed: run=[redacted-run-id] logged=0 written=0 chunks=0 dropped={'no_draft_mark': 0, 'no_accept': 0, 'over_capacity': 0, 'no_rids': 0, 'backpressure': 0} missing_routes=2 partial_routes=1 stale_features=0 failed=None
+ok
+test_reused_rid_gets_its_own_prompt (test_dflash_steplog.FailureIsolationTest.test_reused_rid_gets_its_own_prompt) ... [inkling-vcap] steplog: closed: run=[redacted-run-id] logged=0 written=0 chunks=0 dropped={'no_draft_mark': 0, 'no_accept': 0, 'over_capacity': 0, 'no_rids': 0, 'backpressure': 0} missing_routes=0 partial_routes=0 stale_features=0 failed=None
+ok
+test_target_cand_p_numerics_and_filtering (test_dflash_steplog.FailureIsolationTest.test_target_cand_p_numerics_and_filtering) ... [inkling-vcap] steplog: closed: run=[redacted-run-id] logged=0 written=0 chunks=0 dropped={'no_draft_mark': 0, 'no_accept': 0, 'over_capacity': 0, 'no_rids': 0, 'backpressure': 0} missing_routes=0 partial_routes=0 stale_features=0 failed=None
+ok
+test_writer_failure_keeps_serving (test_dflash_steplog.FailureIsolationTest.test_writer_failure_keeps_serving) ... ok
+test_buffers_wrapper_and_capacity (test_dflash_steplog.FeatureTest.test_buffers_wrapper_and_capacity) ... ok
+test_rows_and_features_match_reference (test_dflash_steplog.FeatureTest.test_rows_and_features_match_reference) ... ok
+test_sampled_m_is_the_walked_q_max (test_dflash_steplog.FeatureTest.test_sampled_m_is_the_walked_q_max) ... ok
+test_fake_matches_image_shape (test_dflash_steplog.ImagePinTest.test_fake_matches_image_shape) ... skipped 'pinned image source not available'
+test_forward_order (test_dflash_steplog.ImagePinTest.test_forward_order) ... skipped 'pinned image source not available'
+test_patch_applied (test_dflash_steplog.ImagePinTest.test_patch_applied) ... skipped 'pinned image source not available'
+test_signatures_and_sources (test_dflash_steplog.ImagePinTest.test_signatures_and_sources) ... skipped 'pinned image source not available'
+test_all_neg_inf_row_is_zero (test_fastprobs.CombineTest.test_all_neg_inf_row_is_zero) ... ok
+test_matches_reference (test_fastprobs.CombineTest.test_matches_reference) ... ok
+test_unavailable_on_cpu (test_fastprobs.CombineTest.test_unavailable_on_cpu) ... ok
+test_exact_arms (test_fused_accept.FusedAcceptLawTest.test_exact_arms) ...
+fused bv=False capped=False: err 1.27e-03 accepted/step 1.5331 stops 0
+
+fused bv=True capped=False: err 6.30e-04 accepted/step 1.7101 stops 0
+
+fused bv=False capped=True: err 1.01e-03 accepted/step 0.7030 stops 425401
+
+fused bv=True capped=True: err 1.36e-03 accepted/step 0.7190 stops 430004
+ok
+test_negative_control_no_stop (test_fused_accept.FusedAcceptLawTest.test_negative_control_no_stop) ...
+no-stop control bv=False: err 1.46e-01
+
+no-stop control bv=True: err 1.46e-01
+ok
+test_batch_aware_rule_is_exact (test_policy.BatchSampledLawTest.test_batch_aware_rule_is_exact) ... ok
+test_lookahead_rule_is_detected (test_policy.BatchSampledLawTest.test_lookahead_rule_is_detected) ... ok
+test_matches_replay_reference (test_policy.DeviceRuleTest.test_matches_replay_reference) ... ok
+test_rounds_are_monotone_and_cheaper_rows_widen (test_policy.DeviceRuleTest.test_rounds_are_monotone_and_cheaper_rows_widen) ... ok
+test_width_ignores_confidences_at_and_past_the_cut (test_policy.DeviceRuleTest.test_width_ignores_confidences_at_and_past_the_cut)
+The law-preservation property itself: L_r may depend on m_r[0..L_r-1] ... ok
+test_greedy_byte_identity (test_policy.PolicyEndToEndTest.test_greedy_byte_identity) ... ok
+test_bad (test_policy.PolicyFileTest.test_bad) ... ok
+test_env (test_policy.PolicyFileTest.test_env) ... ok
+test_parse_and_lookup (test_policy.PolicyFileTest.test_parse_and_lookup) ... ok
+test_shipped_policy_file (test_policy.PolicyFileTest.test_shipped_policy_file) ... ok
+test_plan_step (test_policy.PolicyPlanStepTest.test_plan_step) ... ok
+test_bad (test_vcap.ConfigTest.test_bad) ... ok
+test_cost_and_bsmax (test_vcap.ConfigTest.test_cost_and_bsmax) ... ok
+test_modes (test_vcap.ConfigTest.test_modes) ... ok
+test_off (test_vcap.ConfigTest.test_off) ... ok
+test_baseline_unpatched (test_vcap.EndToEndTest.test_baseline_unpatched) ... ok
+test_greedy_byte_identity (test_vcap.EndToEndTest.test_greedy_byte_identity) ... ok
+test_union_counter_logs (test_vcap.EndToEndTest.test_union_counter_logs) ... ok
+test_draft_token_probs (test_vcap.LiveLensTest.test_draft_token_probs) ... ok
+test_threshold_leading_run (test_vcap.LiveLensTest.test_threshold_leading_run) ... ok
+test_malformed_env_stops_process (test_vcap.PatchGuardTest.test_malformed_env_stops_process) ... ok
+test_post_import_hook (test_vcap.PatchGuardTest.test_post_import_hook) ... ok
+test_signature_change_fails_import (test_vcap.PatchGuardTest.test_signature_change_fails_import) ... ok
+test_const_steps_launch_nothing_when_unchanged (test_vcap.PlanStepTest.test_const_steps_launch_nothing_when_unchanged) ... ok
+test_cost_switches_between_dynamic_and_full (test_vcap.PlanStepTest.test_cost_switches_between_dynamic_and_full) ... ok
+test_greedy_cap (test_vcap.RemapTest.test_greedy_cap) ... ok
+test_remap_shrinks_union (test_vcap.RemapTest.test_remap_shrinks_union) ... ok
+test_src_index (test_vcap.RemapTest.test_src_index) ... ok
+test_max_probability_cut_is_exact (test_vcap.SampledStoppingRuleTest.test_max_probability_cut_is_exact) ... ok
+test_token_probability_cut_is_biased (test_vcap.SampledStoppingRuleTest.test_token_probability_cut_is_biased) ... ok
+test_fresh_bonus_alternative_is_exact (test_vcap.StockCappedSamplingLawTest.test_fresh_bonus_alternative_is_exact) ... ok
+test_negative_control_detects_dead_row_leak (test_vcap.StockCappedSamplingLawTest.test_negative_control_detects_dead_row_leak) ... ok
+test_stock_capped_bonus_is_exact (test_vcap.StockCappedSamplingLawTest.test_stock_capped_bonus_is_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 114.278s
+
+OK (skipped=4)
+SUITE inkling_attn/tests
+test_values (test_install.ParseLevers.test_values) ... ok
+test_complete_tree_passes (test_install.SourceChecks.test_complete_tree_passes) ... ok
+test_missing_needle_fails (test_install.SourceChecks.test_missing_needle_fails) ... ok
+test_real_tree (test_install.SourceChecks.test_real_tree) ... skipped 'no sglang tree given'
+test_image_batches_take_the_fused_readers (test_visit_cpu.VisitEligibility.test_image_batches_take_the_fused_readers) ... ok
+test_image_masks_keep_the_stock_path (test_visit_cpu.VisitEligibility.test_image_masks_keep_the_stock_path) ... ok
+test_text_batches (test_visit_cpu.VisitEligibility.test_text_batches) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK (skipped=1)
+SUITE inkling_cert/tests
+test_adversarial_screen_error (test_cert.CertifyTest.test_adversarial_screen_error)
+Screen errors pushed to the bound's accumulation term in the worst direction for each id. ... ok
+test_exact_ties_lowest_id (test_cert.CertifyTest.test_exact_ties_lowest_id) ... ok
+test_fill_below_any_winner (test_cert.CertifyTest.test_fill_below_any_winner)
+f(-inf) = -30 stays strictly below f(T) for every T the range test admits. ... ok
+test_not_on_is_full (test_cert.CertifyTest.test_not_on_is_full) ... ok
+test_out_of_range_falls_back (test_cert.CertifyTest.test_out_of_range_falls_back) ... ok
+test_padded_ids_never_raise_threshold (test_cert.CertifyTest.test_padded_ids_never_raise_threshold) ... ok
+test_peaked_rows (test_cert.CertifyTest.test_peaked_rows) ... ok
+test_softcap_ties (test_cert.CertifyTest.test_softcap_ties)
+Distinct raw logits that the softcap maps to the same FP32 value: the lowest id must still win. ... ok
+test_parse (test_cert.ModeTest.test_parse) ... ok
+test_kernel_lane_mapping (test_cert.PackTest.test_kernel_lane_mapping)
+The k index each lane / mma uses for B (decoded by the kernel's rule) equals the one it uses for A. ... ok
+test_roundtrip (test_cert.PackTest.test_roundtrip) ... ok
+test_six_pair_exact_in_bf16 (test_cert.PackTest.test_six_pair_exact_in_bf16) ... ok
+test_bound_covers_exact (test_cert.TablesTest.test_bound_covers_exact) ... ok
+test_torch_matches_numpy (test_cert.TablesTest.test_torch_matches_numpy) ... ok
+test_derivative_and_cutoff_round_conservatively (test_certwide.WideBoundTest.test_derivative_and_cutoff_round_conservatively) ... ok
+test_disjoint_rows_union_capped_ties_and_pad (test_certwide.WideBoundTest.test_disjoint_rows_union_capped_ties_and_pad) ... ok
+test_inclusive_threshold_and_overcapacity_fallback (test_certwide.WideBoundTest.test_inclusive_threshold_and_overcapacity_fallback) ... ok
+test_one_unsafe_row_forces_full_head (test_certwide.WideBoundTest.test_one_unsafe_row_forces_full_head) ... ok
+test_softcap_reversal_proof_uses_margin (test_certwide.WideBoundTest.test_softcap_reversal_proof_uses_margin) ... ok
+test_weight_radius_covers_both_paths_and_matches_torch (test_certwide.WideBoundTest.test_weight_radius_covers_both_paths_and_matches_torch) ... ok
+test_both_graph_accept_paths_consume_the_ids (test_certwide.WideHookTest.test_both_graph_accept_paths_consume_the_ids) ... ok
+test_exact_passes_registered_width_to_binding (test_certwide.WideHookTest.test_exact_passes_registered_width_to_binding) ... ok
+test_grammar_and_logprobs_never_arm (test_certwide.WideHookTest.test_grammar_and_logprobs_never_arm) ... ok
+test_head_handoff_is_target_verify_only (test_certwide.WideHookTest.test_head_handoff_is_target_verify_only) ... ok
+test_replay_workspace_rejects_other_streams_and_threads (test_certwide.WideHookTest.test_replay_workspace_rejects_other_streams_and_threads) ... ok
+test_target_graph_checks_owner_before_replay (test_certwide.WideHookTest.test_target_graph_checks_owner_before_replay) ... ok
+test_ambiguous_wide_replay_is_fatal (test_dflash.Arming.test_ambiguous_wide_replay_is_fatal) ... ok
+test_greedy_armed_then_reset (test_dflash.Arming.test_greedy_armed_then_reset) ... ok
+test_not_armed (test_dflash.Arming.test_not_armed) ... ok
+test_outside_dflash_untouched (test_dflash.Arming.test_outside_dflash_untouched) ... ok
+test_wide_armed_static (test_dflash.Arming.test_wide_armed_static) ... ok
+test_wide_ids_injected_only_when_armed (test_dflash.Arming.test_wide_ids_injected_only_when_armed) ... ok
+test_wide_refused_under_compact (test_dflash.Arming.test_wide_refused_under_compact) ... ok
+test_gather_selected_by_on (test_dflash.DeadRows.test_gather_selected_by_on) ... ok
+test_eager_verify_first_call_warms_then_pico (test_patches.HookTest.test_eager_verify_first_call_warms_then_pico) ... ok
+test_mode_off (test_patches.HookTest.test_mode_off) ... ok
+test_only_target_verify (test_patches.HookTest.test_only_target_verify) ... ok
+test_rows_above_16_and_bad_processor (test_patches.HookTest.test_rows_above_16_and_bad_processor) ... ok
+test_begin_step_clears (test_patches.VerifyFlagTest.test_begin_step_clears) ... ok
+test_flag (test_patches.VerifyFlagTest.test_flag) ... ok
+test_simulated_never (test_patches.VerifyFlagTest.test_simulated_never) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 4.110s
+
+OK
+SUITE inkling_wide/tests
+test_3d_input_and_wo (test_wide.Dense.test_3d_input_and_wo) ... ok
+test_apply_into (test_wide.Dense.test_apply_into) ... ok
+test_falls_back (test_wide.Dense.test_falls_back) ... ok
+test_registered (test_wide.Dense.test_registered) ... ok
+test_reload_and_replaced_storage (test_wide.Dense.test_reload_and_replaced_storage) ... ok
+test_rows_range (test_wide.Dense.test_rows_range) ... ok
+test_split_workspace (test_wide.Dense.test_split_workspace) ... ok
+test_stacked_falls_back (test_wide.Dense.test_stacked_falls_back) ... ok
+test_stacked_layout_and_values (test_wide.Dense.test_stacked_layout_and_values) ... ok
+test_head (test_wide.Head.test_head) ... ok
+test_head_out (test_wide.Head.test_head_out) ... ok
+test_config (test_wide.Scope.test_config) ... ok
+test_patch_model_wraps_forward (test_wide.Scope.test_patch_model_wraps_forward) ... ok
+test_restored_on_error (test_wide.Scope.test_restored_on_error) ... ok
+test_scope (test_wide.Scope.test_scope) ... ok
+test_config (test_wide.Settings.test_config) ... ok
+test_kind_caps (test_wide.Settings.test_kind_caps) ... ok
+test_levers (test_wide.Settings.test_levers) ... ok
+test_noop_without_switch (test_wide.Settings.test_noop_without_switch) ... ok
+test_source_checks (test_wide.Settings.test_source_checks) ... ok
+test_bucket (test_wide.Shapes.test_bucket) ... ok
+test_regions (test_wide.Shapes.test_regions) ... ok
+test_shape_reason (test_wide.Shapes.test_shape_reason) ... ok
+test_split (test_wide.Shapes.test_split) ... ok
+test_formats_and_split_of_work (test_wide.WithPico.test_formats_and_split_of_work) ... ok
+test_head_bf16x (test_wide.WithPico.test_head_bf16x) ... ok
+test_raw_format_forced (test_wide.WithPico.test_raw_format_forced) ... ok
+test_stacked_order (test_wide.WithPico.test_stacked_order) ... ok
+test_wide_before_pico_exits (test_wide.WrongOrder.test_wide_before_pico_exits) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.156s
+
+OK
+SUITE tests/rsfix
+.............................                                            [100%]
+=============================== warnings summary ===============================
+../../../opt/sglang/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /opt/sglang/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /tmp/rc299-tests/overlay/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tmp/rc299-tests/overlay/pytest-cache-files-qm9n5x55'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 1 warning in 3.82s
+SUITE tools
+test_truncation_is_wrong_for_block_verification (test_bvexpect.CounterexampleTest.test_truncation_is_wrong_for_block_verification) ... ok
+test_counterexample_through_the_reference (test_bvexpect.MonteCarloTest.test_counterexample_through_the_reference) ... ok
+test_random_sparse_problems (test_bvexpect.MonteCarloTest.test_random_sparse_problems) ... ok
+test_compare (test_ctx8_agree.Agree.test_compare) ... ok
+test_incomplete_request_is_unverifiable (test_ctx8_agree.Agree.test_incomplete_request_is_unverifiable) ... ok
+test_longer_stream_with_the_same_prefix_agrees (test_ctx8_agree.Agree.test_longer_stream_with_the_same_prefix_agrees) ... ok
+test_token_streams_detect_a_different_prefix (test_ctx8_agree.Agree.test_token_streams_detect_a_different_prefix) ... ok
+test_hashes (test_ctx8_agree.WarmHashes.test_hashes) ... ok
+test_pairs_by_prompt_and_send_order (test_ctx8_lcpair.LcPair.test_pairs_by_prompt_and_send_order) ... ok
+test_beta_recovered (test_dfreplay.ReplayTest.test_beta_recovered) ... ok
+test_exact_bv_scoring_for_sampled (test_dfreplay.ReplayTest.test_exact_bv_scoring_for_sampled) ... ok
+test_feature_sets_and_boundary (test_dfreplay.ReplayTest.test_feature_sets_and_boundary) ... ok
+test_features_recomputed (test_dfreplay.ReplayTest.test_features_recomputed) ... ok
+test_gain_when_rows_cost (test_dfreplay.ReplayTest.test_gain_when_rows_cost) ... ok
+test_no_gain_when_rows_free (test_dfreplay.ReplayTest.test_no_gain_when_rows_free) ... ok
+test_union_exact_vs_interpolated (test_dfreplay.ReplayTest.test_union_exact_vs_interpolated) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 12.303s
+
+OK
+FAILED_SUITES=2

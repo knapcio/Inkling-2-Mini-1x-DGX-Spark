@@ -75,6 +75,7 @@ DFLASH_PCOPY_MIN_CTX=${DFLASH_PCOPY_MIN_CTX:-8192}             # ... only for re
 MM=${MM:-0}                                                  # SGLang: 1 = image input (--enable-multimodal, v2.9.8; MEM_FRACTION default -0.03); 0 = text only
 MM_MAX_IMAGE_TOKENS=${MM_MAX_IMAGE_TOKENS:-16384}            # MM=1 + OVERLAY=1: a request whose images have more vision tokens together (40 x 40 px each) is refused (0 = no bound)
 MM_INFLIGHT_TOKENS=${MM_INFLIGHT_TOKENS:-16384}              # MM=1 + OVERLAY=1: image requests in flight hold at most this many vision tokens together; later ones wait (0 = no bound)
+REHIT=${REHIT:-0}                                          # DFlash2: opt-in real replay checkpoint; aligned appends pay one extra page
 PROMPT_TOUCH=${PROMPT_TOUCH:-1}                              # OVERLAY=1: after a request finishes, refresh its prompt-end cache checkpoint so the next turn of a long conversation keeps its prefix hit (cache LRU order only; 0 = off)
 [[ $ENGINE == vllm && -z ${SPEC:-} ]] && SPEC=dspark   # the vLLM profile keeps the DSpark draft
 SPEC=${SPEC:-dflash2}                  # dflash2 (default: third-party DFlash2 drafter) | dspark (the model's own draft, v2.7.2 profile) | none
@@ -164,6 +165,8 @@ case " ${SGLANG_ENV:-} ${SGLANG_ARGS:-} $* " in                # the prompt-end 
   *INKLING_PROMPT_TOUCH*)
     echo "set PROMPT_TOUCH instead of passing INKLING_PROMPT_TOUCH in SGLANG_ENV" >&2; exit 2 ;;
 esac
+case " ${SGLANG_ENV:-} " in *INKLING_REHIT*) echo "set REHIT instead of INKLING_REHIT in SGLANG_ENV" >&2; exit 2 ;; esac
+case $REHIT in 0|1) ;; *) echo "REHIT must be 0 or 1" >&2; exit 2 ;; esac
 case $PROMPT_TOUCH in 0|1) ;; *) echo "PROMPT_TOUCH must be 0 or 1 (got '$PROMPT_TOUCH')" >&2; exit 2 ;; esac
 case $MM in 0|1) ;; *) echo "MM must be 0 or 1 (got '$MM')" >&2; exit 2 ;; esac
 [[ $MM_MAX_IMAGE_TOKENS =~ ^[0-9]{1,7}$ ]] && (( 10#$MM_MAX_IMAGE_TOKENS <= 1048576 )) || {
@@ -346,6 +349,7 @@ if [[ $ENGINE == sglang ]]; then
     [[ $DFLASH_PCOPY_MIN_CTX =~ ^[0-9]+$ ]] || { echo "DFLASH_PCOPY_MIN_CTX must be a whole number of tokens (got '$DFLASH_PCOPY_MIN_CTX')" >&2; exit 2; }
     dfpcopymin=$DFLASH_PCOPY_MIN_CTX
   fi
+  rehit=0; [[ $SPEC == dflash2 && $OVERLAY == 1 && $REHIT == 1 ]] && rehit=1
   ptouch=0; [[ $OVERLAY == 1 && $PROMPT_TOUCH == 1 ]] && ptouch=1
   case $DFLASH_CTX8 in 0|1) ;; *) echo "DFLASH_CTX8 must be 0 or 1 (got '$DFLASH_CTX8')" >&2; exit 2 ;; esac
   dfctx8=0; dfctx8max=; [[ $SPEC == dflash2 && $OVERLAY == 1 && $DFLASH_CTX8 == 1 ]] && dfctx8=1   # inert for the other profiles
@@ -364,7 +368,7 @@ if [[ $ENGINE == sglang ]]; then
         -e INKLING_PICO12="$PICO12" -e INKLING_PREFILL="$PREFILL" -e INKLING_PREFILL_QKVR_OUT=strided
         -e INKLING_CERT_HEAD="$CERT_HEAD" -e INKLING_WIDE="$WIDE" -e INKLING_WIDE_SCOPE="$WIDE_SCOPE"
         -e INKLING_VATTN="$VATTN" -e INKLING_ATTN="$ATTN" -e INKLING_PFUSE="$PFUSE" -e INKLING_PFUSE_HOIST="$PFUSE_HOIST" -e INKLING_ATTN_GATE="$ATTN_GATE" -e INKLING_PROLOGUE="$PROLOGUE" -e INKLING_MOE2="$MOE2" -e INKLING_SCODES="$SCODES"
-        -e INKLING_VERIFY_CAP_FASTPROBS="$VCAP_FASTPROBS" -e INKLING_VERIFY_CAP_FUSED_ACCEPT="$VCAP_FUSED" -e INKLING_NOEXP="$NOEXP" -e INKLING_PADX="$PADX" -e INKLING_DFLASH_BYTES="$DFLASH_BYTES" -e INKLING_DFLASH_HOT_N="$DFLASH_HOT_N" -e INKLING_DFLASH_PREFIX_TAIL="$dftail" -e INKLING_DFLASH_PREFIX_TAIL_MAX_INPUT="$DFLASH_PREFIX_TAIL_MAX_INPUT" -e INKLING_DFLASH_TAIL_SNAPSHOTS="$dfsnap" -e INKLING_DFLASH_TAIL_DEFER="$dfdefer" -e INKLING_DFLASH_PCOPY="$dfpcopy" -e INKLING_DFLASH_PCOPY_MIN_CTX="$dfpcopymin" -e INKLING_DFLASH_CTX8="$dfctx8" -e INKLING_DFLASH_CTX8_MAX_M="$dfctx8max" -e INKLING_PROMPT_TOUCH="$ptouch" -e INKLING_DFLASH_FUSED_ACCEPT="$DFLASH_FUSED" -e INKLING_RSFIX="$RSFIX"
+        -e INKLING_VERIFY_CAP_FASTPROBS="$VCAP_FASTPROBS" -e INKLING_VERIFY_CAP_FUSED_ACCEPT="$VCAP_FUSED" -e INKLING_NOEXP="$NOEXP" -e INKLING_PADX="$PADX" -e INKLING_DFLASH_BYTES="$DFLASH_BYTES" -e INKLING_DFLASH_HOT_N="$DFLASH_HOT_N" -e INKLING_DFLASH_PREFIX_TAIL="$dftail" -e INKLING_DFLASH_PREFIX_TAIL_MAX_INPUT="$DFLASH_PREFIX_TAIL_MAX_INPUT" -e INKLING_DFLASH_TAIL_SNAPSHOTS="$dfsnap" -e INKLING_DFLASH_TAIL_DEFER="$dfdefer" -e INKLING_DFLASH_PCOPY="$dfpcopy" -e INKLING_DFLASH_PCOPY_MIN_CTX="$dfpcopymin" -e INKLING_DFLASH_CTX8="$dfctx8" -e INKLING_DFLASH_CTX8_MAX_M="$dfctx8max" -e INKLING_REHIT="$rehit" -e INKLING_PROMPT_TOUCH="$ptouch" -e INKLING_DFLASH_FUSED_ACCEPT="$DFLASH_FUSED" -e INKLING_RSFIX="$RSFIX"
         -e INKLING_KV12="$KV12" -e INKLING_KV12_MAX_PAGES="$KV12_SLOTS"
         -e INKLING_CERT_WIDE="$CERT_WIDE" -e INKLING_CERT_WIDE_MAX_ROWS="$CERT_WIDE_MAX_ROWS" -e INKLING_CERT_WIDE_STATS="$CERT_WIDE_STATS"
         -e INKLING_DRAFT_RNNHOIST_MAX_BS="$RNNHOIST_MAX_BS"

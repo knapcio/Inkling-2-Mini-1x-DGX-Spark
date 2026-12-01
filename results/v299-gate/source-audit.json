@@ -1,0 +1,82 @@
+{
+  "boxes": {
+    "05": {
+      "base": {
+        "source_files": [
+          {
+            "file": "scripts/launch.sh",
+            "sha256": "ceea28c8f18b74f018e52079006a37ca86957d58cd018b145823524f7a651ea6",
+            "matches": true
+          },
+          {
+            "file": "overlay/sitecustomize.py",
+            "sha256": "e81e04287308e02f4d1138777e31e960589a4e725e74789bd3c63cb4bdfd6364",
+            "matches": true
+          }
+        ],
+        "server": {
+          "context_length": 262144,
+          "mem_fraction_static": 0.88,
+          "swa_full_tokens_ratio": 0.037,
+          "page_size": 128,
+          "chunked_prefill_size": 8192,
+          "max_prefill_tokens": 8192,
+          "max_running_requests": 48,
+          "max_total_num_tokens": 2321408,
+          "max_req_input_len": 262138,
+          "speculative_algorithm": "DFLASH",
+          "enable_cache_report": false,
+          "version": "0.0.0.dev1+inkling2"
+        },
+        "rehit_environment": []
+      },
+      "rc": {
+        "source_files": [
+          {
+            "file": "scripts/launch.sh",
+            "sha256": "c1694ee0408844f1e6c93b0761c1c39a833e55d77185c6e37b4e4d8d93aa322c",
+            "matches": true
+          },
+          {
+            "file": "overlay/sitecustomize.py",
+            "sha256": "81e3c6bc7775e4a7c6fde6fdb327aca392e6a6365ff12bd27e4b75bfb35834de",
+            "matches": true
+          },
+          {
+            "file": "overlay/inkling_rehit/__init__.py",
+            "sha256": "c85bddb99a73b2d4fac0eb9c923f96b9ae261e18b1831cadf339769fd83dc4b8",
+            "matches": true
+          },
+          {
+            "file": "overlay/inkling_rehit/_hook.py",
+            "sha256": "39f2cdce5fc44de0d30ac0d955694b94a9c6b73373f4d90e413bbd0a69f40973",
+            "matches": true
+          },
+          {
+            "file": "overlay/inkling_rehit/_sources.py",
+            "sha256": "2104e693d0293a1ad3bfdc87af550348ae40d6e6fc76b61bf1a0163259670384",
+            "matches": true
+          }
+        ],
+        "server": {
+          "context_length": 262144,
+          "mem_fraction_static": 0.88,
+          "swa_full_tokens_ratio": 0.037,
+          "page_size": 128,
+          "chunked_prefill_size": 8192,
+          "max_prefill_tokens": 8192,
+          "max_running_requests": 48,
+          "max_total_num_tokens": 2361344,
+          "max_req_input_len": 262138,
+          "speculative_algorithm": "DFLASH",
+          "enable_cache_report": false,
+          "version": "0.0.0.dev1+inkling2"
+        },
+        "rehit_environment": [
+          "INKLING_REHIT=0"
+        ]
+      }
+    }
+  },
+  "errors": []
+}

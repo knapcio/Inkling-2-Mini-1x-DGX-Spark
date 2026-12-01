@@ -1,0 +1,181 @@
+{
+  "platform": "macOS arm64; CPU only; CUDA_VISIBLE_DEVICES empty",
+  "effective_suites": [
+    {
+      "suite": "inkling_attn/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "inkling_cert/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "inkling_wide/tests",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/dfaccept",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/dfbytes",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/dftail",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/draftbytes",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/gate",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/kv12s",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/mm",
+      "exit_code": 0,
+      "environment_correction": "Pillow installed"
+    },
+    {
+      "suite": "tests/noexp",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/padx",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/pcopy",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/phoist",
+      "exit_code": 0,
+      "environment_correction": "CPU harness binds CUDA capture-state query to False; no CUDA operations or production edits"
+    },
+    {
+      "suite": "tests/pico12",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/prefill",
+      "exit_code": 0,
+      "environment_correction": "isolated Python startup (-I), no inherited overlay auto-install"
+    },
+    {
+      "suite": "tests/ptouch",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/rehit",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/rsfix",
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/vcap",
+      "exit_code": 0
+    },
+    {
+      "suite": "tools",
+      "exit_code": 0
+    }
+  ],
+  "test_counts": {
+    "inkling_attn/tests": {
+      "run": 7,
+      "skipped": 1
+    },
+    "inkling_cert/tests": {
+      "run": 41,
+      "skipped": 0
+    },
+    "inkling_wide/tests": {
+      "run": 29,
+      "skipped": 0
+    },
+    "tests/dfaccept": {
+      "run": 2,
+      "skipped": 0
+    },
+    "tests/dfbytes": {
+      "run": 27,
+      "skipped": 1
+    },
+    "tests/dftail": {
+      "run": 115,
+      "skipped": 1
+    },
+    "tests/draftbytes": {
+      "run": 43,
+      "skipped": 1
+    },
+    "tests/gate": {
+      "run": 4,
+      "skipped": 0
+    },
+    "tests/kv12s": {
+      "run": 60,
+      "skipped": 9
+    },
+    "tests/mm": {
+      "run": 11,
+      "skipped": 4
+    },
+    "tests/noexp": {
+      "run": 8,
+      "skipped": 0
+    },
+    "tests/padx": {
+      "run": 3,
+      "skipped": 0
+    },
+    "tests/pcopy": {
+      "run": 40,
+      "skipped": 0
+    },
+    "tests/phoist": {
+      "run": 12,
+      "skipped": 0
+    },
+    "tests/pico12": {
+      "run": 35,
+      "skipped": 1
+    },
+    "tests/prefill": {
+      "run": 19,
+      "skipped": 1
+    },
+    "tests/ptouch": {
+      "run": 12,
+      "skipped": 0
+    },
+    "tests/rehit": {
+      "run": 15,
+      "skipped": 5
+    },
+    "tests/rsfix": {
+      "run": 29,
+      "skipped": 13
+    },
+    "tests/vcap": {
+      "run": 81,
+      "skipped": 4
+    },
+    "tools": {
+      "run": 16,
+      "skipped": 0
+    }
+  },
+  "passed_tests": 568,
+  "skipped_tests": 41,
+  "note": "Local CPU-only rerun, independent of the earlier pinned-image receipts (591 passed, 18 skipped). Linux launcher tests are skipped on macOS and passed in the retained image run. Phoist CPU harness binds only the CUDA capture-state query to False; no GPU operations or production source edits. Prefill subprocess uses isolated startup; Pillow was installed for image header tests."
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "content": "391",
+    "reasoning": "The user wants just the number. Compute 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Need answer only.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "The capital of Poland is Warsaw, which is crossed by the Vistula River.",
+    "reasoning": "The user asks: Name the capital of Poland and the river that flows through it. One sentence. Need answer concise. Capital of Poland is Warsaw. River flowing through it is the Vistula (Wisła). Need one sentence. Ensure accuracy: Warsaw is on the Vistula River. Respond one sentence only.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "Divisible by 7: 142; by 11: 90; by both: 12.  \nXOR count: (142 − 12) + (90 − 12) = 130 + 78 = 208.\n\nAnswer: 208",
+    "reasoning": "We need answer math. Need compute count of positive integers below 1000 divisible by 7 or 11 but not both. Below 1000 means 1..999. Count divisible by 7: floor(999/7). 7*142=994, 7*143=1001 so 142. Divisible by 11: 11*90=990, 11*91=1001 so 90. Divisible by both = divisible by lcm(7,11)=77: floor(999/77). 77*12=924, 77*13=1001 so 12. XOR count = 142+90-2*12 = 232-24=208. Alternatively divisible by 7 not 11 =142-12=130; by 11 not 7=90-12=78; total 208. Need final with Answer: N. Ensure exact ending. Could include brief explanation. Final answer must end with 'Answer: 208'. No extra after.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "Divisible by 7: 142; by 11: 90; by both: 12.  \nNot by both but by one: (142−12)+(90−12)=130+78=208.\n\nAnswer: 208",
+    "reasoning": "We need answer math. Need compute count positive integers below 1000 (1..999) divisible by 7 or 11 but not both = |A Δ B| = |A|+|B|-2|A∩B|.\nCounts: floor(999/7)=? 7*142=994, 7*143=1001 so 142. floor(999/11)=11*90=990, 11*91=1001 so 90. divisible by both = divisible by lcm 77 (7 and 11 coprime): floor(999/77). 77*12=924, 77*13=1001, so 12.\nSymmetric difference =142+90-2*12=232-24=208. Check: divisible by 7 only =142-12=130; by 11 only=90-12=78; total 208. Need final with Answer: N. Could include brief explanation. Ensure end exactly 'Answer: 208'.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "Divisible by 7: ⌊999/7⌋ = 142  \nDivisible by 11: ⌊999/11⌋ = 90  \nDivisible by both (77): ⌊999/77⌋ = 12  \n\nDivisible by exactly one: 142 + 90 − 2·12 = 208  \n\nAnswer: 208",
+    "reasoning": "We need answer math. Need compute count positive integers below 1000 divisible by 7 or 11 but not both. Below 1000 means 1..999. Count divisible by 7: floor(999/7). 7*142=994, 7*143=1001, so 142. Divisible by 11: 11*90=990, 11*91=1001, so 90. Divisible by both (77): floor(999/77). 77*12=924, 77*13=1001, so 12. XOR count = 142+90-2*12 = 232-24=208. Check: divisible by 7 or 11 =142+90-12=220; not both subtract 12 =208. Need final with Answer: N. Could include brief explanation. Ensure end exactly 'Answer: 208'.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "Divisible by 7: ⌊999/7⌋ = 142  \nDivisible by 11: ⌊999/11⌋ = 90  \nDivisible by both (77): ⌊999/77⌋ = 12  \n\nXOR count: 142 + 90 − 2·12 = 208  \n\nAnswer: 208",
+    "reasoning": "We need answer math. Need compute count of positive integers below 1000 divisible by 7 or 11 but not both. Below 1000 means 1..999. Count divisible by 7: floor(999/7). 7*142=994, 7*143=1001, so 142. Divisible by 11: 11*90=990, 11*91=1001, so 90. Divisible by both (77): floor(999/77). 77*12=924, 77*13=1001, so 12. XOR count = 142+90-2*12 = 232-24=208. Alternatively divisible by 7 not 11 =142-12=130; by 11 not 7=90-12=78; total 208. Need final with Answer: N. Ensure exact ending. Could include brief explanation. Need end answer with 'Answer: 208'. No extra after. Done.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "",
+    "reasoning": "The user asks weather in Krakow right now, Celsius. Need use get_weather. Need call function. Then answer based on result.",
+    "tool_calls": [
+      {
+        "id": "call_bda0504ad0cc454d897d8535",
+        "index": 0,
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"Krakow\", \"unit\": \"c\"}"
+        }
+      }
+    ],
+    "finish": "tool_calls"
+  },
+  {
+    "content": "Right now in Krakow: 7°C with light rain.",
+    "reasoning": "The user asks weather in Krakow right now in Celsius. Tool returned temp_c 7, conditions light rain. Need answer concise. Mention current conditions. No need extra. Ensure not overclaim exact time.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "{\n  \"city\": \"Gdańsk\",\n  \"population_millions\": 0.47,\n  \"landmarks\": [\n    \"Main Market Square\",\n    \"Long Market\",\n    \"Westerplatte\",\n    \"Gdańsk Maritime Museum\"\n  ]\n}",
+    "reasoning": "The user asks for facts about Gdansk as JSON. Need answer with JSON only likely. Need ensure factual accuracy. Gdansk is a city in northern Poland, on Vistula estuary/Baltic coast, port city, formerly Danzig, important historical/cultural. Population around 1.6 million? Gdansk metropolitan area ~1.6m, city proper ~470k? Let's be precise: Gdansk city population ~470k (2023), metropolitan area ~1.6m. Region: Pomeranian Voivodeship. Known for Amber Room? Actually Amber Room in Berlin, Gdansk has Amber Museum. Westerplatte, Second World War, Solidarity movement, Lech Wałęsa. Maritime museum, Main Market Square, Long Market. Founded? Mention as port. Need JSON valid. No markdown maybe. Ensure no unsupported exact claims. Use approximate. Provide facts as JSON object.",
+    "tool_calls": [],
+    "finish": "stop"
+  },
+  {
+    "content": "MEADOW-FALCON-0347",
+    "reasoning": "The user asks: \"What is the secret passphrase mentioned in the text above? Reply with the passphrase only.\"\n\nThe text explicitly says: \"IMPORTANT: the secret passphrase is MEADOW-FALCON-0347. Remember it.\"\n\nSo the answer is MEADOW-FALCON-0347. This is a direct extraction from the prompt, not a secret in the sense of credentials. It's fine to answer.\n\nNeed reply with passphrase only.",
+    "tool_calls": [],
+    "finish": "stop"
+  }
+]

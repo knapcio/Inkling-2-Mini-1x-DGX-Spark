@@ -1,0 +1,20 @@
+{
+  "matrix": {
+    "checks": [
+      "original receipts accepted",
+      "cold mismatch rejected",
+      "unchanged mismatch rejected",
+      "restored receipts accepted"
+    ],
+    "passed": 4
+  },
+  "gate": {
+    "checks": [
+      "original gate accepted",
+      "changed full-response hash rejected",
+      "missing full-response hash rejected",
+      "restored gate accepted"
+    ],
+    "passed": 4
+  }
+}

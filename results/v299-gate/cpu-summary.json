@@ -1,0 +1,330 @@
+{
+  "effective_suites": [
+    {
+      "suite": "tests/dfaccept",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 2,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/dfbytes",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 27,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "tests/dftail",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 115,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/draftbytes",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 43,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "tests/gate",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 4,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/kv12s",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 60,
+      "skipped": 9,
+      "pass": true
+    },
+    {
+      "suite": "tests/mm",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 11,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/noexp",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 8,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/padx",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 3,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/pcopy",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 40,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/pico12",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 35,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "tests/ptouch",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 12,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/rehit",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 15,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/vcap",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 81,
+      "skipped": 4,
+      "pass": true
+    },
+    {
+      "suite": "inkling_attn/tests",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 7,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "inkling_cert/tests",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 41,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "inkling_wide/tests",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 29,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/rsfix",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 29,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tools",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 16,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/phoist",
+      "attempt_file": "cpu-tests-driver-retry.log",
+      "run": 12,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/prefill",
+      "attempt_file": "cpu-tests-prefill-retry.log",
+      "run": 19,
+      "skipped": 1,
+      "pass": true
+    }
+  ],
+  "history": [
+    {
+      "suite": "tests/dfaccept",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 2,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/dfbytes",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 27,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "tests/dftail",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 115,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/draftbytes",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 43,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "tests/gate",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 4,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/kv12s",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 60,
+      "skipped": 9,
+      "pass": true
+    },
+    {
+      "suite": "tests/mm",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 11,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/noexp",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 8,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/padx",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 3,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/pcopy",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 40,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/phoist",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 12,
+      "skipped": 0,
+      "pass": false
+    },
+    {
+      "suite": "tests/pico12",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 35,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "tests/prefill",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 19,
+      "skipped": 0,
+      "pass": false
+    },
+    {
+      "suite": "tests/ptouch",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 12,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/rehit",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 15,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/vcap",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 81,
+      "skipped": 4,
+      "pass": true
+    },
+    {
+      "suite": "inkling_attn/tests",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 7,
+      "skipped": 1,
+      "pass": true
+    },
+    {
+      "suite": "inkling_cert/tests",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 41,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "inkling_wide/tests",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 29,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/rsfix",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 29,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tools",
+      "attempt_file": "cpu-tests-final.log",
+      "run": 16,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/phoist",
+      "attempt_file": "cpu-tests-driver-retry.log",
+      "run": 12,
+      "skipped": 0,
+      "pass": true
+    },
+    {
+      "suite": "tests/prefill",
+      "attempt_file": "cpu-tests-driver-retry.log",
+      "run": 19,
+      "skipped": 0,
+      "pass": false
+    },
+    {
+      "suite": "tests/prefill",
+      "attempt_file": "cpu-tests-prefill-retry.log",
+      "run": 19,
+      "skipped": 1,
+      "pass": true
+    }
+  ],
+  "missing_or_failed_suites": [],
+  "passed_tests": 591,
+  "skipped_tests": 18,
+  "setup_corrections": [
+    "Rehit fixture binds Optional for Python 3.12.",
+    "Existing phoist tests need CUDA driver access for a capture-state query; passed with --gpus all.",
+    "Existing prefill fake-module subprocess needs PYTHONPATH isolation; passed without startup overlay auto-install."
+  ],
+  "source_changes": "Only the new rehit fixture portability fix; no existing production overlay changed."
+}

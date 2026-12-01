@@ -1,0 +1,29 @@
+{
+  "boxes": {
+    "05": {
+      "profile_settings": {
+        "mm": {
+          "enable_multimodal": true,
+          "mem_fraction_static": 0.85,
+          "speculative_algorithm": "DFLASH",
+          "context_length": 262144
+        },
+        "dspark": {
+          "enable_multimodal": null,
+          "mem_fraction_static": 0.89,
+          "speculative_algorithm": "DSPARK",
+          "context_length": 262144
+        }
+      },
+      "images_pass": 8,
+      "images_total": 8,
+      "oversize_refusal_and_recovery": true,
+      "dspark_pass": 11,
+      "dspark_total": 11,
+      "smoke_mem_min_gib": 5.34868,
+      "containers": "",
+      "lock": "free"
+    }
+  },
+  "errors": []
+}

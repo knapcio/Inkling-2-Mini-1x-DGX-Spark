@@ -6,6 +6,7 @@ How the default profile is built, what every overlay changes and what it was mea
 - [Why these levers](#why-these-levers)
 - [Drafter and DFLASH levers (default profile)](#drafter-and-dflash-levers-default-profile)
 - [Target-side levers (both profiles) and DSpark-only levers](#target-side-levers-both-profiles-and-dspark-only-levers)
+- [Exact-length replay checkpoint](#exact-length-replay-checkpoint)
 - [Prefix tail](#prefix-tail)
 - [Draft-tail snapshots](#draft-tail-snapshots)
 - [Prefix cache in agent loops (prompt-end touch)](#prefix-cache-in-agent-loops-prompt-end-touch)
@@ -22,7 +23,7 @@ How the default profile is built, what every overlay changes and what it was mea
 One default profile: SGLang `lmsysorg/sglang:inkling-2-mini`, pinned by digest, drafting with DFlash2, a 5-layer
 block-diffusion draft with a 2,048-token draft window and a 16-candidate selector, pinned at revision `4f9088ea`.
 `scripts/launch.sh` checks the drafter's sha256 on the host and again inside the container on every start, and the
-drafter's SGLang compatibility patch runs only inside the throwaway (`--rm`) serving container. Twenty-four overlay
+drafter's SGLang compatibility patch runs only inside the throwaway (`--rm`) serving container. Import-time overlay
 packages (`overlay/`) run on top of it by default: drafter byte cuts (MXFP8 drafter layers, since v2.8.4 on FlashInfer's MXFP8 GEMM where
 the shapes allow, and an FP8 64K hot-vocabulary plane for the candidate projection), the prefix tail and draft-tail snapshots that keep the drafter's window
 filled on prefix-cache hits (v2.8.1 / v2.9, see [Prefix tail](#prefix-tail) and [Draft-tail snapshots](#draft-tail-snapshots)), the certified greedy LM head on verify steps, the packed 12-bit global KV store,
@@ -61,7 +62,7 @@ quick: 30 prompts x 160 tokens, c1, T=0; decode table; thinking load; at long co
 
 ## Drafter and DFLASH levers (default profile)
 
-| lever | switch (default) | effect, alone | output | credit |
+| lever | switch (default) | effect, alone | output | Credit |
 |---|---|---|---|---|
 | DFlash2 drafter: a 5-layer block-diffusion draft that proposes a block of 8 positions in one pass over a 2,048-token sliding window of target features (layer visits 5, 23, 41, 48), keeps 16 candidates per position, and a selector traces one path through them (7 drafts per verify step) | `SPEC=dflash2` (`--speculative-algorithm DFLASH`) | stock against stock DSpark: tokens per step x1.25, prose decode c1 / c4 / c8 / c16 +43 / +46 / +40 / +39 %, code x1.22-1.25, thinking c8 +19 % | draft proposals only; the target verifies every token | **incoai**, [Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) and its SGLang compatibility patch (Apache-2.0); block-diffusion drafting from the **DFlash** authors ([z-lab/dflash](https://github.com/z-lab/dflash)); SGLang's DFLASH worker |
 | Drafter byte cuts: MXFP8 copies of the drafter's five layers' linears (the W8 kernels of the DSpark draft cuts); since v2.8.4 (`mx8w`) the 20 of 30 linears whose K and N are multiples of 128 run FlashInfer's stock b12x MXFP8 GEMM on the same MXFP8 bytes for 1-256 rows (activations quantised to MXFP8 per call; the 10 576-wide conv projections keep `mx8`); and an FP8 row-scaled copy of the target head restricted to the 65,536 most frequent ids for the selector's candidate projection (instead of the full 200,058-row BF16 head) | `DFLASH_BYTES=mx8,mx8w,hot8`, `DFLASH_HOT_N` (65536) | `mx8,hot8`: speedbench quick +8.4 %, prose c1 +6.5 % (ABBA, one box). `mx8w`: drafter linears 1.73-1.76x over BF16 cuBLAS (microbench), 0.33-0.36 ms faster than `mx8`'s GEMV at 8 / 16 rows; speedbench full +1.2 % (ABBA, box A) | draft proposals only (the selector's q is computed from the candidates the path is drawn from); greedy outputs identical 30 / 30 | ours; the hot-vocabulary list is the v2.1 one (idea: FR-Spec, Zhao et al.); `mx8w` runs **FlashInfer**'s b12x MXFP8 GEMM and quantiser |
@@ -75,6 +76,7 @@ quick: 30 prompts x 160 tokens, c1, T=0; decode table; thinking load; at long co
 | Draft-tail snapshots: the drafter's 2,048-position window at the end of each prompt is kept in one of 8 slots, keyed by content and cache salt, and copied back into the drafter ring on a later prefix-cache hit instead of a ring rebuilt from the uncached suffix | `DFLASH_TAIL_SNAPSHOTS=8`; `0` = off | with the prefix tail, against both off: agent loops -4.4 / -4.9 % end-to-end time at 160- / 512-token turns (decode 73.9 -> 78.3 tok/s); speedbench full long context +6.7 %, agentic +1.3 %, code +1.7 %; time to first token unchanged | draft-only state; greedy differences in the verify-schedule class (no token outside the reference's top-k); 320 MiB charged to the KV budget | ours |
 | Prefix tail defers to a snapshot (v2.9.4): a prompt of at most 4,096 tokens whose prefix has a draft-tail snapshot covering the drafter's whole window keeps its prefix-cache hit, and the window is restored instead of re-prefilled | `DFLASH_TAIL_DEFER=1`; `0` = v2.9.3 | box B, 2 runs each way: speedbench full long context +2.1 % (tokens per step 2.97 -> 3.08, time to first token on these hits 0.45 -> 0.19 s), all prompts +0.4 %; agent mode unaffected (histories above 4,096 tokens); decode at 32K / 128K flat | cached prefix in place of recomputed prefill (floating-point order); one extra 128-token page per snapshot slot (+20 MiB of KV budget) | ours |
 | Prompt copy: for prompts of 8K tokens or more, when the last 12 committed tokens recur earlier in the request's context with a match of at least 16 tokens, the tokens that followed replace the drafter's proposals for the rest of the block (two fused kernels per decode step, no host sync) | `DFLASH_PCOPY=12`, `DFLASH_PCOPY_MIN_CTX=8192`; `DFLASH_PCOPY=0` = off | speedbench `longctx` decode at 32K +9.8 %, 128K +2.4 % (mean of four runs per arm in two ABBAs, box A); speedbench full, agent mode and thinking c8 flat; single-request step within 0.1 ms | draft proposals only; sampled copies carry a point mass in the draft q (exact acceptance law, GPU Monte Carlo test); greedy outputs identical on speedbench full | ours; the copy rule is n-gram prompt lookup (idea: prompt lookup decoding, **Apoorv Saxena**, 2023) |
+| Rehit: a real pre-terminal convolution/SWA checkpoint for eligible aligned exact replays | `REHIT=0` (default off); `REHIT=1` opts in on DFlash2 | raw exact replay 32K 1.667→0.194 s, 256K 4.599→0.458 s (mean of box medians); first aligned +128 append +19% at 32K / +9–12% at 256K, so keep opt-in | cold operations unchanged; replay/append schedules are F class and can change greedy text; one extra page on growing aligned prompts | **Jason McCartney / Enntity**, SparkInkling / Atlas engine: exact-length replay gap, idea only, no code copied; **Alex Ellis / RigMark** and **SparkModelBench**: comparison protocol; SGLang checkpoint machinery ([credits](../CREDITS.md)) |
 | Exact sampled verification: the residual / bonus CDF pass of SGLang's reject sampler takes the first lane above the coin that is inside the vocabulary and has positive mass (stock could emit a zero-mass padded row or an out-of-range lane under FP32 rounding); the DFLASH selector walk no longer clamps a no-match to a zero-probability last candidate; the DSpark Markov sampler's Philox fold (SGLang PR #51681) and the blockwise-rejection fixes (SGLang PR #51692, a path the recipe does not use) | `RSFIX=1` | correctness fix, both profiles | law unchanged in exact arithmetic; only rounding events that emitted a zero-probability token change | ours (`reject`, `selector`); **SGLang PR #51681 and PR #51692** |
 
 The drafter, byte-cut and certified-head effects are development screens on one box (each on against the same build
@@ -125,6 +127,36 @@ on the DSpark profile and confirmed in the v2.7.2 full runs (`hotbase` and `RNNH
 | SGLang DSpark cookbook cell (FA4, page 128, 8 draft tokens, 4 `SGLANG_OPT_*` switches) | `SPEC=dspark` | base of the fallback profile | - | SGLang |
 | One-pass checkpoint load: SGLang reads the safetensors file directly and large frees return to the OS before KV allocation | `LOAD_NOMMAP=1` | 121-137 s warm start-up in the v2.6 full benchmarks | weights unchanged | SGLang's loader flag; [sxuff](https://github.com/sxuff/inkling-2-mini-spark) and [0xSero](https://github.com/sybil-solutions/inference-optimisation-skill) for the load-strategy idea |
 | KV pool sizing | `MEM_FRACTION=0.88` with DFlash2 and the prefill levers on (0.89 with all three off; 0.85 above `CTX=262144`), `SWA_RATIO=0.037` | v2.9: 2,371,200 global-layer KV tokens (box B; the snapshot slots take 0.312 GiB of the budget), 4.6 GiB MemAvailable at worst (v2.8.3: 2,352,000 and 5.3 GiB; 0.89 with the gate stopped at the guard) | exact | ours |
+
+## Exact-length replay checkpoint
+
+`REHIT=1` enables `overlay/inkling_rehit/` on the pinned SGLang DFlash2 profile. For an eligible page-aligned
+terminal prefill, it selects a real convolution/SWA checkpoint at `prompt_len − 128` through SGLang's existing
+branch-checkpoint selector and gather. Every convolution stream and loop visit saves its actual state at that depth;
+the working state still advances through the complete cold prompt. The prefix bound remains `input_len − 1`.
+The cold model operations and chunk lengths are unchanged; no GPU tensor, state slot, kernel or model forward is added.
+
+The nearer checkpoint lets an immediate exact replay extend one page rather than an entire prefill chunk.
+This changes the replay's floating-point execution schedule (F class), so changed replays may have different
+greedy tokens. Cold and unchanged-schedule requests are checked separately in the sequential replay matrix. **Concurrency and eviction qualification is still missing**; eligible concurrent replay, flush/reuse and SWA-boundary lifecycle tests remain follow-up work.
+The hook leaves the prefix tail, prompt touch, draft snapshots, packed KV and sampling/acceptance code intact.
+
+The checkpoint replaces the terminal tracked state. A growing aligned conversation can consequently recompute
+one extra 128-token page on every append. Its matching sliding window can retain one additional logical page
+(about 20 MiB) within the existing fixed pool; normal eviction and the existing state-path cap still apply.
+The two-box replay matrix, append-chain measurements and final default decision are in
+[benchmarks](benchmarks.md#v299-release-gate-and-exact-replay).
+
+Eligibility requires Inkling2 loop, DFLASH, TP1/PP1, no DCP or disaggregation, a device-only unified hybrid cache
+with prefix/state/SWA sharing and an extra tracking buffer, the 128-token page/checkpoint grid, a prompt above
+4096 and the effective prefix-tail cutoff, and at least two pages in its terminal extend. Existing branch
+checkpoints take priority. Sessions, image requests, logprobs, input/position overrides, disabled insertion and
+dLLM retain the stock path. `SPEC=dspark` and `OVERLAY=0` keep the hook inactive. Source pins and the wrapped
+signature fail closed on an incompatible image.
+
+Idea: **Jason McCartney / Enntity**, SparkInkling and Atlas engine (AGPL-3.0-only), for exposing the exact-length
+replay gap; idea only, no code copied. Protocol: **Alex Ellis / RigMark** and **Jason McCartney / SparkModelBench**.
+Implementation uses SGLang's existing checkpoint machinery. See [CREDITS](../CREDITS.md) for source pins and licences.
 
 ## Prefix tail
 
@@ -466,7 +498,7 @@ retunes (theta 0.03 / 0.06, a second price above 16 requests: -1.4 % to flat), a
 
 ## Open ideas, not pursued
 
-This round of speed work ended with v2.9.7.
+v2.9.9 ships the replay checkpoint as opt-in; concurrency and eviction qualification remains open. The recipe is maintained for bugfixes and issues.
 
 - **MXFP8 or NVFP4 copies of the target's dense projections.** This is the one sizeable lever left: the dense
   QKVR + WO projections take 8.5 of a 37.4 ms greedy single-request step. It would change the target's arithmetic

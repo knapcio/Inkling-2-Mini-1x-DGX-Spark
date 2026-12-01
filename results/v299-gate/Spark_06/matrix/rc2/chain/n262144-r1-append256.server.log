@@ -1,0 +1,1 @@
+[2026-12-01 12:34:27 PID131] Prefill batch, #new-seq: 1, #new-token: 256, #cached-token: 262144, full token usage: 0.20, window_1023 token usage: 0.04, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 316.11

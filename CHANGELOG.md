@@ -8,6 +8,7 @@ speedbench full, all 73 prompts, c1 tok/s: box A / box B where both were run; up
 
 | release | date | speedbench all-73 | headline change |
 |---|---|---:|---|
+| [v2.9.9](#v299-2026-12-01) | 2026-12-01 | 74.22 (Spark_05) | opt-in replay checkpoint; lifecycle qualification pending |
 | [v2.9.8](#v298-2026-11-27) | 2026-11-27 | 73.75 (B) | image input, also with the packed KV store (`MM=1`, opt-in); text unchanged |
 | [v2.9.7](#v297-2026-11-26) | 2026-11-26 | **73.54 / 73.17** | MXFP8 drafter context projections opt-in (`DFLASH_CTX8=1`); serving code = v2.9.5 |
 | [v2.9.6](#v296-2026-11-26) | 2026-11-26 | 74.28 / 74.28 | MXFP8 copies of the drafter's context projections (code c8 -2.3 to -2.6 % on box A) |
@@ -33,6 +34,15 @@ speedbench full, all 73 prompts, c1 tok/s: box A / box B where both were run; up
 | [v2.1](#v21-2026-11-21) | 2026-11-21 | 61.7 | hot-vocabulary draft |
 | [v2](#v2-2026-11-21) | 2026-11-21 | 58.1 | five new overlay packages, a new verify-width rule, a larger KV pool |
 | [v1](#v1-2026-11-21) | 2026-11-21 | 55.8 | first release: the SGLang cookbook cell plus five overlays |
+
+## v2.9.9 (2026-12-01)
+
+- Ship `overlay/inkling_rehit` as **opt-in (`REHIT=1`; default 0)** for the pinned DFlash2 overlay profile. It selects a real convolution/SWA checkpoint one page before an eligible aligned prompt end. Source/signature checks fail closed. No new GPU buffer, state slot, kernel or forward; no target weights or sampling/acceptance changes.
+- First five-pair matrices, eight samples per cell: 32K replay TTFT 1.667→0.195 s / 1.668→0.192 s; 256K 4.624→0.468 s / 4.574→0.447 s (Spark_05 / Spark_06). Aligned replay extends 128 instead of 8192 rows. First +128 append costs +19.3%/+19.0% at 32K and +11.7%/+8.5% at 256K. [Complete tables and provenance](docs/benchmarks.md#v299-release-gate-and-exact-replay).
+- **Concurrency and eviction qualification is still missing** (Astra B2), including eligible shared/distinct-salt replays, flush/reuse and SWA-boundary lifecycle tests. Changed-schedule output identity is 40/64 per box, with no first-divergence logits; no proven near-tie claim. Cold 72/72 and unchanged schedules 40/40 match per box. Fix the analyzer so either mismatch class fails; negative controls verify both.
+- Clean Spark_05 default-off gate: base 74.25 vs RC 74.22 tok/s, guard 30/30, sanity 11/11 + 240K needle, agent failures 0/48 per arm, greedy hashes 77/77 and captured sanity 10/10 identical. MM 8/8 plus oversize recovery; DSpark sanity 11/11. RC whole-session MemAvailable minimum 4.00521 GiB, above the 3.5 GiB floor. **Spark_06 gate superseded after foreign-container overlap; excluded.** Replacement matrices/gates are not used.
+- Retain the completed repository CPU qualification (591 passed, 18 conditional skips) and setup retry logs; add portable tests for the new hook and Linux launcher isolation. No existing production overlay changes to obtain test passes.
+- Jimmy Shong (Jiminator) SGLang #53368/#53370/#53557 ports **did not qualify for v2.9.9**: −0.100% / −0.351% serving point estimates in two startup blocks. No MoE port code ships. Credit Jason McCartney / Enntity SparkInkling (Atlas), idea only with no code copied, and RigMark (Alex Ellis) / SparkModelBench for the independently implemented protocol. See CREDITS.md.
 
 ## v2.9.8 (2026-11-27)
 
